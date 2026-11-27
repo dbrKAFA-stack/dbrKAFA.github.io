@@ -305,7 +305,7 @@
   /* ===== Jambatan GitHub Pages -> Google Apps Script (menggantikan google.script.run) =====
      Tampal URL Web App anda di bawah (Deploy > Manage deployments > Web app URL, berakhir dengan /exec) */
   (function () {
-    const API_URL = 'TAMPAL_URL_WEB_APP_DI_SINI';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxVmk3ToHumI6hbeRxoKE-2Tj9XwQ8Y0cYih5WE13i5DZc0dJU7yif61ppo7bUE8pT6/exec';
     const make = (ok, no) => new Proxy({}, {
       get(_, k) {
         if (typeof k !== 'string' || k === 'then') return undefined;
