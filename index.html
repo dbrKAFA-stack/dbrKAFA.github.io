@@ -684,7 +684,7 @@ const IMG = { rep: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHC
     $('#lgoimg').setAttribute('href', IMG.logo);
     const TABS = {
       Pentadbir: [['dash', 'Utama'], ['kafa', 'Kelas KAFA'], ['stu', 'Pelajar'], ['cls', 'Mengaji & Tusyen'], ['att', 'Kehadiran'], ['prog', 'Kemajuan'], ['exam', 'Peperiksaan'], ['bil', 'Yuran'], ['aging', 'Tunggakan'], ['pay', 'Bayaran'], ['users', 'Pengguna'], ['cuti', 'Cuti Guru'], ['jdl', 'Jadual'], ['alw', 'Elaun'], ['ann', 'Pengumuman'], ['aud', 'Audit']],
-      Guru: [['dash', 'Utama'], ['kafa', 'Kelas Saya'], ['stu', 'Murid Saya'], ['att', 'Kehadiran'], ['prog', 'Kemajuan'], ['exam', 'Peperiksaan'], ['jdl', 'Jadual'], ['cuti', 'Cuti'], ['bil', 'Yuran'], ['alw', 'Elaun']],
+      Guru: [['dash', 'Utama'], ['kafa', 'Kelas Saya'], ['stu', 'Murid Saya'], ['emg', 'Kecemasan'], ['att', 'Kehadiran'], ['prog', 'Kemajuan'], ['exam', 'Peperiksaan'], ['jdl', 'Jadual'], ['cuti', 'Cuti'], ['bil', 'Yuran'], ['alw', 'Elaun']],
       'Ibu Bapa': [['dash', 'Utama'], ['kid', 'Anak'], ['hadir', 'Kehadiran'], ['kep', 'Keputusan'], ['kmj', 'Perkembangan'], ['sej', 'Rekod Lepas'], ['bil', 'Yuran']]
     };
     const show = v => {
@@ -823,6 +823,30 @@ const IMG = { rep: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHC
           (x, i) => x.peranan === 'Pentadbir' ? `<button data-a="ue" data-i="${i}">Sunting</button>` : x.aktif === 'Menunggu' ? `<button class="p" data-a="uv" data-l="1" data-i="${i}">Lulus</button><button class="d" data-a="uv" data-l="0" data-i="${i}">Tolak</button>` : `<button data-a="ue" data-i="${i}">Sunting</button><button data-a="ur" data-i="${i}">Reset</button>`) + `<p class="em">${cur.length} daripada ${r.length} pengguna</p>`;
       };
       $('#uq').oninput = draw; $('#up').onchange = draw; draw();
+    };
+    /* Hubungan kecemasan (Guru): telefon ibu bapa/penjaga + waris murid dalam kelas sendiri */
+    V.emg = async () => {
+      const [r, kf, k] = await Promise.all([D('emg.list'), D('kafa.list'), D('cls.list')]);
+      const kn = Object.fromEntries([...k, ...kf].map(x => [x.id, x.nama])), ids = [...new Set(r.flatMap(x => [x.kelasKafa, x.kelasMengaji, x.kelasUPKK]).filter(i => i && kn[i]))];
+      const nw = n => { let d = String(n || '').replace(/\D/g, ''); if (d[0] === '0') d = '6' + d; return d; };
+      const tel = n => { const d = nw(n); return d.length < 9 ? '<span class="em">Tiada</span>' : `<a href="tel:+${d}" style="font-weight:700">${esc(n)}</a> <a class="p" style="text-decoration:none;font-size:12px;padding:2px 7px" href="https://wa.me/${d}" target="_blank" rel="noopener">WhatsApp</a>`; };
+      const cols = [
+        ['nama', 'Murid', x => `<b>${esc(x.nama)}</b>${x.noPel ? '<br><small>' + esc(x.noPel) + '</small>' : ''}`],
+        ['kelasKafa', 'Kelas', x => [x.kelasKafa && 'KAFA ' + (kn[x.kelasKafa] || ''), x.kelasMengaji && kn[x.kelasMengaji], x.kelasUPKK && kn[x.kelasUPKK]].filter(Boolean).map(esc).join('<br>') || '-'],
+        ['ibuBapa', 'Ibu bapa / Penjaga', x => esc(x.ibuBapa || '-') + (x.hubungan ? '<br><small>' + esc(x.hubungan) + '</small>' : '')],
+        ['telIbu', 'Telefon ibu bapa / penjaga', x => tel(x.telIbu)],
+        ['waris', 'Waris kecemasan', x => x.waris || x.telWaris ? esc(x.waris || '-') + '<br>' + tel(x.telWaris) : '<span class="em">Tiada</span>'],
+        ['kesihatan', 'Alahan / kesihatan', x => esc(x.kesihatan || '-')]
+      ];
+      $('#main').innerHTML = `<div class="bar"><h2>🚨 Hubungan Kecemasan</h2></div>
+        <p class="nt">Maklumat sulit untuk kegunaan <b>kecemasan sahaja</b>. Hanya murid dalam kelas anda dipaparkan. Capaian direkodkan.</p>
+        <div class="row"><input id="eq" placeholder="Cari murid / ibu bapa / telefon..."><select id="ek">${opt([['', 'Semua kelas saya'], ...ids.map(i => [i, kn[i]])])}</select></div><div id="et"></div>`;
+      const draw = () => {
+        const q = norm($('#eq').value), fk = $('#ek').value;
+        const cur = r.filter(x => (!q || norm([x.nama, x.noPel, x.ibuBapa, x.telIbu, x.waris, x.telWaris].join(' ')).includes(q)) && (!fk || [x.kelasKafa, x.kelasMengaji, x.kelasUPKK].includes(fk)));
+        $('#et').innerHTML = tbl(cols, cur) + `<p class="em">${cur.length} daripada ${r.length} murid</p>`;
+      };
+      $('#eq').oninput = draw; $('#ek').onchange = draw; draw();
     };
     V.stu = async () => {
       const R = T.u.peranan, AD = R === 'Pentadbir';
