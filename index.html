@@ -481,7 +481,7 @@ document.querySelectorAll('img.lgimg:not([src])').forEach(i => { i.src = IMG.log
     ACT.rc = d => go(async () => {
       const r = await call('rcp.get', { id: d.id }), c = T.cfg, e = esc, row = (a, b) => `<tr><td>${a}</td><td>${b}</td></tr>`, rm = +r.jumlah;
       info('', `<div class="rcw"><div class="rcpt" id="rc" style="border-image-source:url(${IMG.ring})"><div class="rh"><h2>${e(c.penuh || c.org)}</h2><div class="rs">RESIT RASMI BAYARAN YURAN</div>${ORN}<h3>RESIT BAYARAN</h3></div>
-        <table class="rt">${row('No. Resit', e(r.noResit))}${row('ID Pelajar', e(r.noPel))}${row('Nama Pelajar', e(r.pelajar))}${row(r.program === 'Tahunan' ? 'Yuran' : 'Bulan', r.program === 'Tahunan' ? 'Tahunan (RM ' + r.jumlahBil + ')' : M[r.bulan - 1] + ' (' + e(r.program) + ')')}${row('Tahun', r.tahun)}${row('Amaun Bayaran', 'RM ' + (Number.isInteger(rm) ? rm : rm.toFixed(2)))}${r.program === 'Tahunan' ? row('Baki Selepas Bayaran', 'RM ' + (+r.baki).toFixed(2)) : ''}${row('Tarikh Bayaran', e(r.tarikh))}${row('Kaedah Bayaran', e(String(r.kaedah).toUpperCase()))}${row('Status', '<b class="ds">DISAHKAN</b>')}</table>${meterai()}
+        <table class="rt">${row('No. Resit', e(r.noResit))}${row('ID Pelajar', e(r.noPel))}${row('Nama Pelajar', e(r.pelajar))}${row(r.program === 'Tahunan' ? 'Yuran' : 'Bulan', r.program === 'Tahunan' ? 'Tahunan (RM ' + r.jumlahBil + ')' : M[r.bulan - 1] + ' (' + e(r.program) + ')')}${row('Tahun', r.tahun)}${row('Amaun Bayaran', 'RM ' + (Number.isInteger(rm) ? rm : rm.toFixed(2)))}${r.program === 'Tahunan' ? row('Baki Selepas Bayaran', 'RM ' + (+r.baki).toFixed(2)) : ''}${row('Tarikh Bayaran', e(r.tarikh))}${row('Kaedah Bayaran', e(String(r.kaedah).toUpperCase()))}${r.diterima ? row('Diterima Oleh', e(r.diterima)) : ''}${row('Status', '<b class="ds">DISAHKAN</b>')}</table>${meterai()}
         <div class="rb"><div>Tarikh Sah : <span class="ln2"></span></div><div class="sg2"><div class="ln3"></div>Pengesahan Pihak Pengurusan</div></div></div></div><div class="bt noprint"><button class="p" onclick="print()">🖨 Cetak / Simpan PDF</button></div>`, 1);
     });
     
@@ -1010,12 +1010,16 @@ document.querySelectorAll('img.lgimg:not([src])').forEach(i => { i.src = IMG.log
       const R = T.u.peranan, AD = R === 'Pentadbir';
       $('#main').innerHTML = `
         <div class="bar"><h2>Yuran</h2>${AD ? '<span><button class="p" data-a="bg">Jana Bil</button> <button data-a="bt">Jana Yuran Tahunan</button> <button data-a="rm">Hantar Peringatan</button></span>' : ''}</div>
-        <div class="row"><select id="fb">${mOpt('', 1)}</select><input id="fy" type="number" value="${Y}"><select id="fs">${opt([['', 'Semua status'], 'Belum Bayar', 'Separa', 'Menunggu Pengesahan', 'Sudah Bayar'], '')}</select><button class="p" id="ft">Tapis</button><button id="fx">CSV</button></div><div id="bo"></div>`;
+        <div class="row"><select id="fb">${mOpt('', 1)}</select><input id="fy" type="number" value="${Y}"><select id="fs">${opt([['', 'Semua status'], 'Belum Bayar', 'Separa', 'Menunggu Pengesahan', 'Sudah Bayar'], '')}</select><button class="p" id="ft">Tapis</button><button id="fx">CSV</button></div><div id="bo"></div><div id="tm"></div>`;
       const c = [['pelajar', 'Pelajar'], ['program', 'Program'], ['bulan', 'Tempoh', tpm], ['jumlah', 'Jumlah', x => RM(x.jumlah) + (x.status === 'Separa' ? '<br><small>dibayar ' + RM(x.dibayar) + '</small>' : '')], ['akhir', 'Akhir'], ['status', 'Status', x => chip(x.status)]];
-      let r = [];
+      let r = [], cm = [];
       const ld = () => go(async () => {
         r = await D('bil.list', { bulan: $('#fb').value, tahun: $('#fy').value, status: $('#fs').value });
-        $('#bo').innerHTML = R === 'Ibu Bapa' ? bilKad(r) : tbl(c, r, (x, i) => (AD ? wa(x) : '') + (R === 'Ibu Bapa' && x.status === 'Belum Bayar' ? `<button class="p" data-a="by" data-i="${i}">Bayar</button>` : '') + (R !== 'Guru' ? (x.resit || []).map(q => `<button data-a="rc" data-id="${q.id}">Resit ${esc(q.no)}</button>`).join('') : ''));
+        $('#bo').innerHTML = R === 'Ibu Bapa' ? bilKad(r) : tbl(c, r, (x, i) => (AD ? wa(x) : '') + (R !== 'Ibu Bapa' && (x.status === 'Belum Bayar' || x.status === 'Separa') ? `<button class="p" data-a="tn" data-i="${i}">Rekod Tunai</button>` : '') + (R === 'Ibu Bapa' && x.status === 'Belum Bayar' ? `<button class="p" data-a="by" data-i="${i}">Bayar</button>` : '') + (R !== 'Guru' ? (x.resit || []).map(q => `<button data-a="rc" data-id="${q.id}">Resit ${esc(q.no)}</button>`).join('') : ''));
+        if (R === 'Guru') {
+          cm = await D('cash.list');
+          $('#tm').innerHTML = cm.length ? '<h3 style="margin-top:22px">Rekod tunai saya</h3><p class="nt">Rekod berstatus Menunggu akan disahkan oleh pentadbir selepas wang diserahkan.</p>' + tbl([['tarikh', 'Tarikh'], ['pelajar', 'Pelajar'], ['bulan', 'Tempoh', tpm], ['jumlah', 'Jumlah', x => RM(x.jumlah)], ['status', 'Status', x => chip(x.status)], ['catatan', 'Catatan', x => esc(x.catatan || '')]], cm, (x, i) => x.status === 'Menunggu' ? `<button class="d" data-a="tc" data-i="${i}">Batal</button>` : '') : '';
+        }
       });
       $('#ft').onclick = ld;
       $('#fx').onclick = () => csv('yuran', c.map(x => [x[0], x[1]]), r);
@@ -1036,6 +1040,22 @@ document.querySelectorAll('img.lgimg:not([src])').forEach(i => { i.src = IMG.log
           return true;
         });
       };
+      ACT.tn = d => {
+        const b = r[d.i], bk = baki(b);
+        form('Rekod Bayaran Tunai — ' + esc(b.pelajar), [
+          { t: 'note', l: esc(tpm(b)) + ' • Jumlah bil: <b>' + RM(b.jumlah) + '</b>' + (b.dibayar > 0 ? ' • Telah dibayar: <b>' + RM(b.dibayar) + '</b>' : '') + ' • Baki: <b>' + RM(bk) + '</b>' },
+          { t: 'note', l: AD ? 'Bayaran akan <b>terus disahkan</b> dan resit dijana.' : 'Rekod ini dihantar kepada <b>pentadbir untuk pengesahan</b>. Serahkan wang kepada pentadbir/bendahari. Ibu bapa akan dimaklumkan melalui e-mel.' },
+          { k: 'jumlah', l: 'Jumlah diterima (RM)', t: 'number', v: bk, r: 1 },
+          { k: 'tarikh', l: 'Tarikh diterima', t: 'date', v: td(), r: 1 },
+          { k: 'catatan', l: 'Catatan (pilihan)', t: 'textarea' }
+        ], async o => {
+          const x = await call('cash.rec', { bilId: b.id, jumlah: o.jumlah, tarikh: o.tarikh, catatan: o.catatan });
+          toast(x.status === 'Diluluskan' ? 'Bayaran tunai disahkan. Resit ' + x.noResit : 'Rekod dihantar untuk pengesahan pentadbir');
+          ld();
+          return true;
+        });
+      };
+      ACT.tc = d => go(async () => { await call('cash.cancel', { id: cm[d.i].id }); toast('Rekod dibatalkan'); ld(); });
       ACT.bg = () => form('Jana Bil', [
         { k: 'bulan', l: 'Bulan', t: 'select', o: M.map((m, i) => [i + 1, m]), v: MN },
         { k: 'tahun', l: 'Tahun', t: 'number', v: Y },
@@ -1059,7 +1079,7 @@ document.querySelectorAll('img.lgimg:not([src])').forEach(i => { i.src = IMG.log
       let r = [];
       const ld = () => go(async () => {
         r = await D('pay.list', { status: $('#pf').value });
-        $('#po').innerHTML = tbl([['tarikh', 'Tarikh'], ['pembayar', 'Pembayar'], ['pelajar', 'Pelajar'], ['program', 'Program'], ['jumlah', 'Jumlah', x => RM(x.jumlah)], ['rujukan', 'Rujukan'], ['fail', 'Bukti', x => `<a href="${esc(x.fail)}" target="_blank">Buka</a>`], ['status', 'Status', x => chip(x.status)]], r, (x, i) => x.status === 'Menunggu' ? `<button class="p" data-a="pl" data-i="${i}">Lulus</button><button class="d" data-a="pt" data-i="${i}">Tolak</button>` : x.status === 'Diluluskan' ? `<button data-a="rc" data-id="${x.id}">Resit</button>` : '');
+        $('#po').innerHTML = tbl([['tarikh', 'Tarikh'], ['pembayar', 'Pembayar'], ['pelajar', 'Pelajar'], ['program', 'Program'], ['jumlah', 'Jumlah', x => RM(x.jumlah)], ['kaedah', 'Kaedah', x => esc(x.kaedah || '') + (x.direkodNama ? '<br><small>direkod: ' + esc(x.direkodNama) + '</small>' : '')], ['rujukan', 'Rujukan'], ['fail', 'Bukti', x => x.fail ? `<a href="${esc(x.fail)}" target="_blank">Buka</a>` : '-'], ['catatan', 'Catatan', x => esc(x.catatan || '')], ['status', 'Status', x => chip(x.status)]], r, (x, i) => x.status === 'Menunggu' ? `<button class="p" data-a="pl" data-i="${i}">Lulus</button><button class="d" data-a="pt" data-i="${i}">Tolak</button>` : x.status === 'Diluluskan' ? `<button data-a="rc" data-id="${x.id}">Resit</button>` : '');
       });
       const dec = (l, lulus) => d => form((lulus ? 'Lulus' : 'Tolak'), [{ k: 'catatan', l: 'Catatan', t: 'textarea', r: !lulus }], async o => {
         await call('pay.decide', { id: r[d.i].id, lulus, catatan: o.catatan });
