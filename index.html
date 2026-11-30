@@ -854,13 +854,13 @@ document.querySelectorAll('img.lgimg:not([src])').forEach(i => { i.src = IMG.log
       const [r0, k, kf, us] = await Promise.all([D('stu.list'), D('cls.list'), D('kafa.list'), AD ? D('users.list') : []]);
       const r = [...r0].sort((a, b) => (b.aktif === 'Menunggu') - (a.aktif === 'Menunggu') || String(a.nama).localeCompare(b.nama)); let cur = r;
       const kn = Object.fromEntries([...k, ...kf].map(x => [x.id, x.nama])), ps = us.filter(x => x.peranan === 'Ibu Bapa').map(x => [x.id, x.nama + ' (' + x.id + ')']);
-      const kfo = kf.map(x => [x.id, kfl(x)]), km = k.filter(x => x.program === 'Mengaji').map(x => [x.id, x.nama]), ku = k.filter(x => x.program === 'UPKK').map(x => [x.id, x.nama]);
+      const kfo = kf.map(x => [x.id, kfl(x)]), gl = x => x.guru ? x.guru + ' (' + x.nama + ')' : x.nama + ' — belum ada guru', km = k.filter(x => x.program === 'Mengaji').map(x => [x.id, gl(x)]), ku = k.filter(x => x.program === 'UPKK').map(x => [x.id, gl(x)]);
       const f = (x = {}) => [
         { k: 'nama', l: 'Nama Penuh', v: x.nama, r: 1 }, { k: 'tarikhLahir', l: 'Tarikh Lahir', t: 'date', v: x.tarikhLahir },
         { k: 'idParent', l: 'Ibu Bapa/Penjaga', t: 'select', o: ps, v: x.idParent },
         { k: 'kelasKafa', l: 'Kelas KAFA', t: 'select', o: [['', '—'], ...kfo], v: x.kelasKafa },
-        { k: 'kelasMengaji', l: 'Kelas Mengaji (pilihan)', t: 'select', o: [['', '—'], ...km], v: x.kelasMengaji },
-        { k: 'kelasUPKK', l: 'Kelas Tusyen (pilihan)', t: 'select', o: [['', '—'], ...ku], v: x.kelasUPKK },
+        { k: 'kelasMengaji', l: 'Guru Mengaji (pilihan)', t: 'select', o: [['', '—'], ...km], v: x.kelasMengaji },
+        { k: 'kelasUPKK', l: 'Guru Tusyen (pilihan)', t: 'select', o: [['', '—'], ...ku], v: x.kelasUPKK },
         { k: 'jantina', l: 'Jantina', t: 'select', o: [['', '—'], 'Lelaki', 'Perempuan'], v: x.jantina },
         { k: 'sekolah', l: 'Sekolah', v: x.sekolah }, { k: 'darjah', l: 'Darjah / tingkatan di sekolah', v: x.darjah }, { k: 'tahapBacaan', l: 'Tahap bacaan', v: x.tahapBacaan },
         { k: 'waris', l: 'Waris kecemasan', v: x.waris }, { k: 'telWaris', l: 'Telefon waris', v: x.telWaris },
@@ -870,17 +870,17 @@ document.querySelectorAll('img.lgimg:not([src])').forEach(i => { i.src = IMG.log
       const det = x => `<b>${esc(x.nama)}</b> (${esc(x.tarikhLahir)}, ${esc(x.jantina)})<br>Ibu bapa: ${esc(x.ibuBapa)} (${esc(x.hubungan)}) ${esc(x.telIbu || '')}<br>Sekolah: ${esc(x.sekolah)} — ${esc(x.darjah)}<br>Program tambahan dipohon: <b>${esc(x.pilihan)}</b> • Tahap bacaan: ${esc(x.tahapBacaan)}<br>Waris: ${esc(x.waris)} (${esc(x.telWaris)})<br>Kesihatan: ${esc(x.kesihatan || '-')}<br>Gambar: ${esc(x.gambar || '-')} • No. ID: ${esc(x.noID || '-')}`;
       ACT.sa = () => form('Tambah Pelajar', f(), sv(''));
       ACT.se = d => form('Sunting Pelajar', f(cur[d.i]), sv(cur[d.i].id));
-      ACT.sl = d => { const x = cur[d.i]; form('Lulus Pendaftaran', [{ t: 'note', l: det(x) }, { k: 'kelasKafa', l: 'Kelas KAFA (dipohon ibu bapa; boleh ditukar)', t: 'select', o: kfo, v: x.kelasKafa }, { k: 'kelasMengaji', l: 'Kelas Mengaji (pilihan)', t: 'select', o: [['', '—'], ...km] }, { k: 'kelasUPKK', l: 'Kelas Tusyen (pilihan)', t: 'select', o: [['', '—'], ...ku] }], async o => { await call('stu.approve', { id: x.id, lulus: true, ...o }); V.stu(); return true; }); };
+      ACT.sl = d => { const x = cur[d.i]; form('Lulus Pendaftaran', [{ t: 'note', l: det(x) }, { k: 'kelasKafa', l: 'Kelas KAFA (dipohon ibu bapa; boleh ditukar)', t: 'select', o: kfo, v: x.kelasKafa }, { k: 'kelasMengaji', l: 'Guru Mengaji (pilihan)', t: 'select', o: [['', '—'], ...km] }, { k: 'kelasUPKK', l: 'Guru Tusyen (pilihan)', t: 'select', o: [['', '—'], ...ku] }], async o => { await call('stu.approve', { id: x.id, lulus: true, ...o }); V.stu(); return true; }); };
       ACT.sx = d => { const x = cur[d.i]; form('Tolak Pendaftaran', [{ t: 'note', l: det(x) }, { k: 'sebab', l: 'Sebab penolakan (dihantar kepada ibu bapa)', t: 'textarea' }], async o => { await call('stu.approve', { id: x.id, lulus: false, sebab: o.sebab }); V.stu(); return true; }); };
       const np = r.filter(x => x.aktif === 'Menunggu').length;
       $('#main').innerHTML = `<div class="bar"><h2>${AD ? 'Pelajar' : 'Murid Saya'}</h2>${AD ? '<span><button data-a="im">⬇ Import dari Sheet</button> <button class="p" data-a="sa">+ Tambah</button></span>' : ''}</div>${AD && np ? `<p class="nt">🧒 ${np} pendaftaran anak menunggu semakan. Tekan Lulus untuk mengesahkan kelas.</p>` : ''}
-        <div class="row"><input id="sq" placeholder="Cari nama / ID / ibu bapa..."><select id="sk">${opt([['', 'Semua kelas KAFA'], ['-', 'Tiada kelas KAFA'], ...kfo])}</select>${AD ? `<select id="ss">${opt([['', 'Semua status'], ['Ya', 'Aktif'], ['Menunggu', 'Menunggu'], ['Ditolak', 'Ditolak'], ['Tidak', 'Tidak aktif'], ['Tamat', 'Tamat']])}</select>` : ''}</div><div id="st"></div>`;
-      const cn = id => esc(kn[id] || '-');
-      const cols = AD ? [['noPel', 'ID', x => esc(x.noPel || '-')], ['nama', 'Nama'], ['kelasKafa', 'KAFA', x => cn(x.kelasKafa)], ['kelasMengaji', 'Mengaji', x => cn(x.kelasMengaji)], ['kelasUPKK', 'Tusyen', x => cn(x.kelasUPKK)], ['ibuBapa', 'Ibu Bapa', x => esc(x.ibuBapa) + (x.telIbu ? '<br><small>' + esc(x.telIbu) + '</small>' : '')], ['aktif', 'Status', x => chip(x.aktif)]]
-        : [['nama', 'Nama'], ['kelasKafa', 'KAFA', x => cn(x.kelasKafa)], ['kelasMengaji', 'Mengaji', x => cn(x.kelasMengaji)], ['kelasUPKK', 'Tusyen', x => cn(x.kelasUPKK)], ['waris', 'Waris kecemasan', x => esc(x.waris || '-') + '<br><small>' + esc(x.telWaris || '') + '</small>'], ['kesihatan', 'Kesihatan', x => esc(x.kesihatan || '-')]];
+        <div class="row"><input id="sq" placeholder="Cari nama / ID / ibu bapa / guru..."><select id="sk">${opt([['', 'Semua kelas KAFA'], ['-', 'Tiada kelas KAFA'], ...kfo])}</select>${AD ? `<select id="ss">${opt([['', 'Semua status'], ['Ya', 'Aktif'], ['Menunggu', 'Menunggu'], ['Ditolak', 'Ditolak'], ['Tidak', 'Tidak aktif'], ['Tamat', 'Tamat']])}</select>` : ''}</div><div id="st"></div>`;
+      const cn = id => esc(kn[id] || '-'), kc = Object.fromEntries(k.map(x => [x.id, x])), cg = id => { const c = kc[id]; return c ? esc(c.guru || 'Belum ada guru') : '-'; }; // Mengaji & Tusyen = hubungan peribadi murid-guru
+      const cols = AD ? [['noPel', 'ID', x => esc(x.noPel || '-')], ['nama', 'Nama'], ['kelasKafa', 'KAFA', x => cn(x.kelasKafa)], ['kelasMengaji', 'Guru Mengaji', x => cg(x.kelasMengaji)], ['kelasUPKK', 'Guru Tusyen', x => cg(x.kelasUPKK)], ['ibuBapa', 'Ibu Bapa', x => esc(x.ibuBapa) + (x.telIbu ? '<br><small>' + esc(x.telIbu) + '</small>' : '')], ['aktif', 'Status', x => chip(x.aktif)]]
+        : [['nama', 'Nama'], ['kelasKafa', 'KAFA', x => cn(x.kelasKafa)], ['kelasMengaji', 'Guru Mengaji', x => cg(x.kelasMengaji)], ['kelasUPKK', 'Guru Tusyen', x => cg(x.kelasUPKK)], ['waris', 'Waris kecemasan', x => esc(x.waris || '-') + '<br><small>' + esc(x.telWaris || '') + '</small>'], ['kesihatan', 'Kesihatan', x => esc(x.kesihatan || '-')]];
       const draw = () => {
         const q = norm($('#sq').value), fk = $('#sk').value, fs = AD ? $('#ss').value : '';
-        cur = r.filter(x => (!q || norm(x.nama + ' ' + (x.noPel || '') + ' ' + x.ibuBapa).includes(q)) && (!fk || (fk === '-' ? !x.kelasKafa : x.kelasKafa === fk)) && (!fs || x.aktif === fs));
+        cur = r.filter(x => (!q || norm(x.nama + ' ' + (x.noPel || '') + ' ' + x.ibuBapa + ' ' + ((kc[x.kelasMengaji] || {}).guru || '') + ' ' + ((kc[x.kelasUPKK] || {}).guru || '')).includes(q)) && (!fk || (fk === '-' ? !x.kelasKafa : x.kelasKafa === fk)) && (!fs || x.aktif === fs));
         $('#st').innerHTML = tbl(cols, cur, AD ? (x, i) => x.aktif === 'Menunggu' ? `<button class="p" data-a="sl" data-i="${i}">Lulus</button><button class="d" data-a="sx" data-i="${i}">Tolak</button>` : x.aktif === 'Ditolak' ? '' : `<button data-a="se" data-i="${i}">Sunting</button><button data-a="sj" data-id="${x.id}">Sejarah</button>` : null) + `<p class="em">${cur.length} daripada ${r.length} murid</p>`;
       };
       $('#sq').oninput = draw; $('#sk').onchange = draw; if (AD) $('#ss').onchange = draw; draw();
