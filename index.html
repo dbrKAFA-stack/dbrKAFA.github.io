@@ -3,6 +3,9 @@
 <head>
   <base target="_top">
   <meta charset="utf-8">
+  <!-- KESELAMATAN: hadkan sumber & destinasi data; jangan hantar alamat halaman ke laman lain -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pusat KAFA SKDBR</title>
   <!-- PWA: ikon & manifest (iPhone + Android) -->
@@ -784,7 +787,7 @@ document.querySelectorAll('img.lgimg:not([src])').forEach(i => { i.src = IMG.log
       form('Lupa Kata Laluan', [{ t: 'note', l: 'Kod set semula akan dihantar ke e-mel berdaftar anda.' }, { k: 'id', l: 'ID Pengguna', r: 1 }], async o => {
         await gs('forgot', o.id);
         toast('Jika ID wujud, kod telah dihantar ke e-mel berdaftar.');
-        form('Set Semula Kata Laluan', [{ k: 'kod', l: 'Kod dari e-mel', r: 1 }, { k: 'baru', l: 'Kata laluan baharu (min. 8 aksara)', t: 'password', r: 1 }], async p => { await gs('resetPw', o.id, p.kod, p.baru); toast('Kata laluan ditukar. Sila log masuk.'); return true; });
+        form('Set Semula Kata Laluan', [{ k: 'kod', l: 'Kod dari e-mel', r: 1 }, { k: 'baru', l: 'Kata laluan baharu (min. 8 aksara, huruf & nombor)', t: 'password', r: 1 }], async p => { await gs('resetPw', o.id, p.kod, p.baru); toast('Kata laluan ditukar. Sila log masuk.'); return true; });
         return 'keep';
       });
     }
@@ -794,9 +797,15 @@ document.querySelectorAll('img.lgimg:not([src])').forEach(i => { i.src = IMG.log
     }
     $('#lp').onkeydown = e => { if (e.key === 'Enter') $('#lb').click(); };
     $('#lo').onclick = out;
+    /* KESELAMATAN: log keluar automatik selepas 30 minit tanpa aktiviti; tolak paparan dalam bingkai laman lain */
+    if (window.top !== window.self) { document.documentElement.innerHTML = ''; throw new Error('Paparan dalam bingkai tidak dibenarkan'); }
+    let akhirAktif = Date.now();
+    const semakRehat = () => { if (T.t && Date.now() - akhirAktif > 18e5) { $('#dlg').close(); $('#dlg').innerHTML = ''; $('#main').innerHTML = ''; out(); toast('Anda dilog keluar kerana tiada aktiviti selama 30 minit', 1); } };
+    ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(n => addEventListener(n, () => { semakRehat(); akhirAktif = Date.now(); }, { capture: true, passive: true }));
+    setInterval(semakRehat, 30000); document.addEventListener('visibilitychange', semakRehat);
     $('#pw').onclick = () => form('Tukar Kata Laluan', [
       { k: 'lama', l: 'Kata laluan lama', t: 'password', r: 1 },
-      { k: 'baru', l: 'Kata laluan baharu (min. 8 aksara)', t: 'password', r: 1 }
+      { k: 'baru', l: 'Kata laluan baharu (min. 8 aksara, huruf & nombor)', t: 'password', r: 1 }
     ], async o => {
       await call('me.pass', o);
       toast('Kata laluan ditukar');
