@@ -3,7 +3,6 @@
 <head>
   <base target="_top">
   <meta charset="utf-8">
-  <link rel="apple-touch-icon" href="icon.jpg">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pusat KAFA SKDBR</title>
   <style>
@@ -250,6 +249,60 @@
     .nota{font-size:11px;font-weight:700;color:#7a5b00;background:#fff8dc;border-left:3px solid #c9a227;padding:6px 8px;border-radius:6px;margin:6px 0;letter-spacing:.2px;text-transform:uppercase}
     #regNama{text-transform:uppercase}
     .sj{margin-bottom:12px}.sj .gs{margin:8px 0}
+
+    /* ===== Penambahan: dashboard yuran, SPBT, kedudukan, RPH A4 ===== */
+    .dgrid3{grid-template-columns:repeat(3,1fr)}@media(max-width:560px){.dgrid3{grid-template-columns:1fr}}
+    .dt em{display:block;font-style:normal;font-size:11px;color:#9cc;margin-top:3px}.yh{margin:14px 0 0;color:#14d98a;font-size:12px;letter-spacing:2px}
+    .sbt input[type=checkbox]{width:20px;height:20px}.sbt input[type=date]{width:auto;padding:5px}.sbc{display:flex;gap:4px;flex-wrap:wrap}.sbc .c{white-space:nowrap}
+    .rk td,.rk th{text-align:center}.rk td:nth-child(2),.rk th:nth-child(2){text-align:left}.rk tr.gagal td{background:#fff4f4}.rk tfoot td{font-weight:700;background:#eef4ee}
+    .rkp{font-size:10.5px}.rkp th,.rkp td{padding:4px 5px;text-align:center}.rkp td:nth-child(2){text-align:left}
+    /* ===== Senarai Kedudukan Kelas: format cetakan A4 melintang (mengikut PDF rasmi) ===== */
+    .rkx{text-align:left;letter-spacing:normal;text-transform:none;background:#fff;color:#1f2a37;font-family:Arial,Helvetica,sans-serif;font-size:12px;padding:6px 2px}
+    .rkx .krt{border-top:4px solid #b88a2e;border-bottom:2px solid #064e3b;padding:14px 0 10px;display:flex;align-items:center;gap:14px}
+    .rkx .krt img{width:56px;height:56px;object-fit:contain;flex:none;background:none;padding:0;border-radius:0}
+    .rkx .krt .ktt{flex:1}
+    .rkx .krt .key{font-size:10px;font-weight:700;letter-spacing:2px;color:#b88a2e;text-transform:uppercase}
+    .rkx .krt h1{margin:2px 0;font:700 26px Georgia,'Times New Roman',serif;color:#064e3b;letter-spacing:.5px;text-transform:uppercase}
+    .rkx .krt .ksb{font-weight:700;font-size:13px;color:#1f2a37}
+    .rkx .kmt{font-size:12px;color:#6b7280;line-height:1.7}.rkx .kmt div{display:flex;justify-content:flex-end;gap:14px}.rkx .kmt b{color:#064e3b;min-width:110px;text-align:right}
+    .rkx .kbx{display:flex;justify-content:space-between;gap:12px;background:#f1f5f3;border:1px solid #dfe6e2;border-left:4px solid #b88a2e;padding:9px 22px;margin:16px 0 14px;color:#4b5563}
+    .rkx .kbx b{color:#064e3b}
+    .rkx table{width:100%;border-collapse:collapse;border:1px solid #cfd8e3;margin:0}
+    .rkx th{background:#064e3b;color:#fff;font-weight:700;padding:9px 6px;text-align:center;border:0;border-bottom:3px solid #b88a2e}
+    .rkx td{padding:8px 6px;text-align:center;border:1px solid #cfd8e3;background:#fff}
+    .rkx th:nth-child(2),.rkx td:nth-child(2){text-align:left;padding-left:12px}
+    .rkx tbody td:first-child,.rkx tbody td:nth-child(2){font-weight:700;color:#064e3b}
+    .rkx td.jm,.rkx td.pr,.rkx td.gd{font-weight:700;color:#064e3b}
+    .rkx tr.gagal td{background:#fff4f4}
+    .rkx tfoot td{background:#eff3f9;font-weight:700;color:#064e3b}
+    .rkx tr{page-break-inside:avoid}.rkx thead{display:table-header-group}.rkx tfoot{display:table-row-group}
+    .rkx .kcr{margin:14px 0 0;color:#4b5563}.rkx .kcr b{color:#064e3b}
+    .rkx .ksg{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:48px;page-break-inside:avoid}
+    .rkx .ksg div{border-top:2px solid #334155;padding-top:6px;color:#4b5563}.rkx .ksg b{display:block;color:#064e3b}
+    .rkx .kfo{margin-top:22px;border-top:1px solid #dfe6e2;padding-top:8px;display:flex;justify-content:space-between;font-size:11px;color:#6b7280}
+    #dlg.rkdlg{max-width:1100px;width:96%}
+
+    .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.gal>div{text-align:center}.gal .gv{pointer-events:none;margin-bottom:6px;box-shadow:0 2px 10px #0003}.gal .gv .rp{box-shadow:none}.gal button{margin-top:4px;width:100%}
+    .rp{--pp:#fffdf4;--c1:#0b6b3a;--ac:#c9a227;--hd:linear-gradient(120deg,#084d2a,#0b6b3a 60%,#14864d);--ht:#fff;--sb:#fbfaf0;--rd:1.2cqw;--rd2:.8cqw;--ff:Georgia,'Times New Roman',serif;--bd:.6cqw;--bs:double;--k1:#0b6b3a;--k2:#b8951f;--k3:#0b6b3a;--k4:#b8951f;--k5:#0b6b3a;
+      position:relative;width:100%;max-width:794px;margin:auto;aspect-ratio:210/297;container-type:inline-size;background:var(--pp);color:#222;overflow:hidden;box-shadow:0 2px 14px #0003;font-family:var(--ff)}
+    .rp.s2{--pp:#f4fbff;--c1:#1769aa;--ac:#5bb8e8;--hd:linear-gradient(120deg,#0f4c81,#1e88c9);--sb:#f0f9ff;--rd:3cqw;--rd2:2cqw;--ff:'Segoe UI',Tahoma,Arial,sans-serif;--bd:2.4cqw;--bs:solid;--k1:#1769aa;--k2:#0e9aa7;--k3:#3f8fd6;--k4:#0e9aa7;--k5:#1769aa}
+    .rp.s3{--pp:#fff8fb;--c1:#c2185b;--ac:#f48fb1;--hd:linear-gradient(120deg,#e0457f,#f8a5c2);--sb:#fff0f6;--rd:3cqw;--rd2:1.8cqw;--ff:'Trebuchet MS','Segoe UI',Arial,sans-serif;--bd:2cqw;--bs:dashed;--k1:#d81b60;--k2:#8e44ad;--k3:#ec407a;--k4:#7b5ea7;--k5:#d81b60}
+    .rp.s4{--pp:#fbf9ff;--c1:#5b2a9e;--ac:#e0b341;--hd:linear-gradient(120deg,#2d1163,#5b2a9e 65%,#7b45c4);--sb:#f6f1ff;--rd:1.4cqw;--rd2:1cqw;--ff:'Palatino Linotype',Palatino,Georgia,serif;--bd:.8cqw;--bs:solid;--k1:#5b2a9e;--k2:#c99a1d;--k3:#7b45c4;--k4:#c99a1d;--k5:#5b2a9e}
+    .rp.s5{--pp:#fffdf6;--c1:#f57c00;--ac:#26a69a;--hd:linear-gradient(120deg,#ff9800,#ffd54f);--ht:#4a2c00;--sb:#fffaf0;--rd:3cqw;--rd2:2.2cqw;--ff:'Comic Sans MS','Trebuchet MS',Arial,sans-serif;--bd:2.6cqw;--bs:dotted;--k1:#ef5350;--k2:#f9a825;--k3:#43a047;--k4:#1e88e5;--k5:#8e24aa}
+    .rp::after{content:"";position:absolute;inset:1.6cqw;border:.4cqw var(--bs) var(--ac);border-radius:var(--bd);pointer-events:none;z-index:2}
+    .rp .dc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+    .rpin{position:absolute;inset:0;padding:4.6cqw 5.6cqw 4.4cqw;display:flex;flex-direction:column;gap:1cqw;z-index:1}
+    .rphd{position:relative;display:flex;align-items:center;gap:2cqw;padding:1.4cqw 2.4cqw;border-radius:var(--rd);background:var(--hd);color:var(--ht);overflow:hidden}
+    .rphd img{height:8cqw;width:8cqw;object-fit:contain;background:#fff;border-radius:22%;padding:.4cqw;flex:none}.rphd>div{position:relative;z-index:1}.rphd svg{position:absolute;right:0;top:0;height:100%;width:30%}
+    .rphd small{display:block;font-size:1.5cqw;letter-spacing:.3cqw;opacity:.92}.rphd h1{margin:.3cqw 0 0;font-size:3.3cqw;line-height:1.1;letter-spacing:.15cqw}
+    .rpi{display:grid;grid-template-columns:1fr 1fr;gap:.2cqw 1.6cqw}.rpi div{font-size:1.7cqw;border-bottom:.22cqw dotted var(--ac);padding:.5cqw .3cqw;min-height:3.4cqw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.rpi b{color:var(--c1)}.rpi .fw{grid-column:1/3}
+    .rps{display:flex;flex-direction:column;min-height:0;border:.28cqw solid var(--k1);border-radius:var(--rd2);background:var(--sb);overflow:hidden}
+    .rps h4{margin:0;padding:.55cqw 1.6cqw;font-size:1.8cqw;background:var(--k1);color:#fff;letter-spacing:.1cqw}
+    .rps.k1{border-color:var(--k1)}.rps.k1 h4{background:var(--k1)}.rps.k2{border-color:var(--k2)}.rps.k2 h4{background:var(--k2)}.rps.k3{border-color:var(--k3)}.rps.k3 h4{background:var(--k3)}.rps.k4{border-color:var(--k4)}.rps.k4 h4{background:var(--k4)}.rps.k5{border-color:var(--k5)}.rps.k5 h4{background:var(--k5)}
+    .rpl{--lh:3.2cqw;flex:1;padding:0 1.6cqw;font-size:1.6cqw;line-height:var(--lh);white-space:pre-line;overflow:hidden;background-image:repeating-linear-gradient(transparent,transparent calc(var(--lh) - .16cqw),#0000002a calc(var(--lh) - .16cqw),#0000002a var(--lh))}
+    .rpl.sm{--lh:2.5cqw;font-size:1.35cqw}
+    .rpf{display:grid;grid-template-columns:1fr 1fr;gap:6cqw;margin-top:auto;padding-top:1cqw;font-size:1.5cqw;text-align:center}.rpf i{display:block;border-bottom:.25cqw solid #444;height:5cqw;margin-bottom:.5cqw}
+    @media print{.rp{width:210mm;height:296mm;max-width:none;box-shadow:none;margin:0;break-inside:avoid}}
   </style>
 </head>
 <body>
@@ -403,6 +456,7 @@ document.querySelectorAll('img.lgimg:not([src])').forEach(i => { i.src = IMG.log
     /* WhatsApp (pautan wa.me, tiada API): mesej siap isi untuk peringatan yuran */
     const tpm = x => x.program === 'Tahunan' ? 'Yuran Tahunan ' + x.tahun : M[x.bulan - 1] + ' ' + x.tahun;
     const baki = x => Math.max(0, (+x.jumlah || 0) - (+x.dibayar || 0));
+    const pcn = x => x.butiran && x.butiran.length ? '<br><small>' + x.butiran.map(k => esc(k[0]) + ' ' + RM(k[1])).join(' • ') + '</small>' : '';
     const norm = s => String(s == null ? '' : s).toLowerCase();
     const gredC = m => ((T.cfg.gred || []).find(g => m >= g[0]) || [0, '-'])[1];
     const wa = x => {
@@ -443,9 +497,9 @@ document.querySelectorAll('img.lgimg:not([src])').forEach(i => { i.src = IMG.log
     /* ===== Yuran untuk ibu bapa: kad + cara membayar ===== */
     const bilKad = r => {
       const c = T.cfg || {}, due = r.filter(x => x.status === 'Belum Bayar' || x.status === 'Separa'), tot = due.reduce((s, x) => s + baki(x), 0);
-      const cara = `<div class="cara"><b>💳 Cara membayar yuran</b><ol><li>Pindahkan jumlah yuran ke akaun pusat:<br><b>${esc(c.bank || '')}</b></li><li>Tekan <b>Bayar Sekarang</b> pada bil di bawah, masukkan no. rujukan dan muat naik bukti pindahan (PDF/JPG/PNG).</li><li><b>Yuran tahunan ${RM(c.yuranTahunan)}</b> boleh dibayar sekali gus atau <b>separuh-separuh</b>. Pilih semasa membayar.</li><li>Tunggu pengesahan pentadbir. Resit rasmi akan muncul pada bil yang sama.</li></ol>${c.qr ? `<img src="${esc(c.qr)}" alt="DuitNow QR" style="max-width:200px;width:100%;border-radius:10px">` : ''}</div>`;
+      const cara = `<div class="cara"><b>💳 Cara membayar yuran</b><ol><li>Pindahkan jumlah yuran ke akaun pusat:<br><b>${esc(c.bank || '')}</b></li><li>Tekan <b>Bayar Sekarang</b> pada bil di bawah, masukkan no. rujukan dan muat naik bukti pindahan (PDF/JPG/PNG).</li><li><b>Yuran tahunan ${RM(c.yuranTahunan)}</b> (Darjah 1: <b>${RM(c.yuranD1)}</b>) merangkumi ${(c.komp || []).map(k => esc(k[0]) + ' ' + RM(k[1])).join(', ')}${c.transisi ? ' (Darjah 1 sahaja: ' + esc(c.transisi[0]) + ' ' + RM(c.transisi[1]) + ')' : ''}. Boleh dibayar sekali gus atau <b>separuh-separuh</b>. Pilih semasa membayar.</li><li>Tunggu pengesahan pentadbir. Resit rasmi akan muncul pada bil yang sama.</li></ol>${c.qr ? `<img src="${esc(c.qr)}" alt="DuitNow QR" style="max-width:200px;width:100%;border-radius:10px">` : ''}</div>`;
       const sum = due.length ? `<p class="nt"><b>${due.length} bil belum dijelaskan</b> — baki ${RM(tot)}</p>` : '';
-      const kad = r.map((x, i) => `<div class="bc ${x.status === 'Belum Bayar' || x.status === 'Separa' ? 'due' : ''}"><div><b>${esc(x.pelajar)}</b><small>${esc(tpm(x))}${x.program === 'Tahunan' ? '' : ' • ' + esc(x.program)}</small><small>Tarikh akhir: ${esc(x.akhir)}</small>${x.status === 'Separa' ? `<small>Dibayar ${RM(x.dibayar)} • Baki ${RM(baki(x))}</small>` : ''}</div><div class="bj"><b>${RM(x.jumlah)}</b>${chip(x.status)}</div><div class="bb">${x.status === 'Belum Bayar' || x.status === 'Separa' ? `<button class="p" data-a="by" data-i="${i}">💳 ${x.status === 'Separa' ? 'Bayar Baki' : 'Bayar Sekarang'}</button>` : ''}${x.status === 'Menunggu Pengesahan' ? '<small>Bukti diterima. Menunggu pengesahan pentadbir.</small>' : ''}${(x.resit || []).map(q => `<button data-a="rc" data-id="${q.id}">🧾 Resit ${esc(q.no)} (${RM(q.j)})</button>`).join('')}</div></div>`).join('');
+      const kad = r.map((x, i) => `<div class="bc ${x.status === 'Belum Bayar' || x.status === 'Separa' ? 'due' : ''}"><div><b>${esc(x.pelajar)}</b><small>${esc(tpm(x))}${x.program === 'Tahunan' ? '' : ' • ' + esc(x.program)}</small><small>Tarikh akhir: ${esc(x.akhir)}</small>${x.butiran && x.butiran.length ? `<small>Perkara: ${x.butiran.map(k => esc(k[0]) + ' ' + RM(k[1])).join(' • ')}</small>` : ''}${x.status === 'Separa' ? `<small>Dibayar ${RM(x.dibayar)} • Baki ${RM(baki(x))}</small>` : ''}</div><div class="bj"><b>${RM(x.jumlah)}</b>${chip(x.status)}</div><div class="bb">${x.status === 'Belum Bayar' || x.status === 'Separa' ? `<button class="p" data-a="by" data-i="${i}">💳 ${x.status === 'Separa' ? 'Bayar Baki' : 'Bayar Sekarang'}</button>` : ''}${x.status === 'Menunggu Pengesahan' ? '<small>Bukti diterima. Menunggu pengesahan pentadbir.</small>' : ''}${(x.resit || []).map(q => `<button data-a="rc" data-id="${q.id}">🧾 Resit ${esc(q.no)} (${RM(q.j)})</button>`).join('')}</div></div>`).join('');
       return cara + sum + (kad || '<p class="em">Tiada bil untuk tempoh ini.</p>');
     };
     /* ===== Slip laporan pelajar: imej kad rasmi sebagai latar, nilai ditindih mengikut kedudukan ===== */
@@ -482,7 +536,7 @@ document.querySelectorAll('img.lgimg:not([src])').forEach(i => { i.src = IMG.log
     ACT.rc = d => go(async () => {
       const r = await call('rcp.get', { id: d.id }), c = T.cfg, e = esc, row = (a, b) => `<tr><td>${a}</td><td>${b}</td></tr>`, rm = +r.jumlah;
       info('', `<div class="rcw"><div class="rcpt" id="rc" style="border-image-source:url(${IMG.ring})"><div class="rh"><h2>${e(c.penuh || c.org)}</h2><div class="rs">RESIT RASMI BAYARAN YURAN</div>${ORN}<h3>RESIT BAYARAN</h3></div>
-        <table class="rt">${row('No. Resit', e(r.noResit))}${row('ID Pelajar', e(r.noPel))}${row('Nama Pelajar', e(r.pelajar))}${row(r.program === 'Tahunan' ? 'Yuran' : 'Bulan', r.program === 'Tahunan' ? 'Tahunan (RM ' + r.jumlahBil + ')' : M[r.bulan - 1] + ' (' + e(r.program) + ')')}${row('Tahun', r.tahun)}${row('Amaun Bayaran', 'RM ' + (Number.isInteger(rm) ? rm : rm.toFixed(2)))}${r.program === 'Tahunan' ? row('Baki Selepas Bayaran', 'RM ' + (+r.baki).toFixed(2)) : ''}${row('Tarikh Bayaran', e(r.tarikh))}${row('Kaedah Bayaran', e(String(r.kaedah).toUpperCase()))}${r.diterima ? row('Diterima Oleh', e(r.diterima)) : ''}${row('Status', '<b class="ds">DISAHKAN</b>')}</table>${meterai()}
+        <table class="rt">${row('No. Resit', e(r.noResit))}${row('ID Pelajar', e(r.noPel))}${row('Nama Pelajar', e(r.pelajar))}${row(r.program === 'Tahunan' ? 'Yuran' : 'Bulan', r.program === 'Tahunan' ? 'Tahunan (RM ' + r.jumlahBil + ')' : M[r.bulan - 1] + ' (' + e(r.program) + ')')}${row('Tahun', r.tahun)}${r.perkara && r.perkara.length ? row('Perkara Bayaran', r.perkara.map(k => e(k[0]) + ': RM ' + (+k[1]).toFixed(2)).join('<br>')) : ''}${row('Amaun Bayaran', 'RM ' + (Number.isInteger(rm) ? rm : rm.toFixed(2)))}${r.program === 'Tahunan' ? row('Baki Selepas Bayaran', 'RM ' + (+r.baki).toFixed(2)) : ''}${row('Tarikh Bayaran', e(r.tarikh))}${row('Kaedah Bayaran', e(String(r.kaedah).toUpperCase()))}${r.diterima ? row('Diterima Oleh', e(r.diterima)) : ''}${row('Status', '<b class="ds">DISAHKAN</b>')}</table>${meterai()}
         <div class="rb"><div>Tarikh Sah : <span class="ln2"></span></div><div class="sg2"><div class="ln3"></div>Pengesahan Pihak Pengurusan</div></div></div></div><div class="bt noprint"><button class="p" onclick="print()">🖨 Cetak / Simpan PDF</button></div>`, 1);
     });
     
@@ -515,7 +569,7 @@ document.querySelectorAll('img.lgimg:not([src])').forEach(i => { i.src = IMG.log
       });
     });
     ACT.bt = () => form('Jana Yuran Tahunan', [
-      { t: 'note', l: 'Yuran tahunan <b>' + RM(T.cfg.yuranTahunan) + '</b> dijana untuk setiap murid aktif yang ada kelas KAFA. Ibu bapa boleh membayar penuh atau separuh-separuh. Murid yang sudah ada bil bagi tahun itu dilangkau.' },
+      { t: 'note', l: 'Yuran tahunan <b>' + RM(T.cfg.yuranTahunan) + '</b> (Darjah 1: <b>' + RM(T.cfg.yuranD1) + '</b>, termasuk Buku Transisi) dijana untuk setiap murid aktif yang ada kelas KAFA. Perkara: ' + (T.cfg.komp || []).map(k => k[0] + ' ' + RM(k[1])).join(', ') + '. Ibu bapa boleh membayar penuh atau separuh-separuh. Murid yang sudah ada bil bagi tahun itu dilangkau (bil yang belum dibayar sama sekali akan dibetulkan jumlahnya ikut darjah).' },
       { k: 'tahun', l: 'Tahun', t: 'number', v: Y, r: 1 }, { k: 'akhir', l: 'Tarikh akhir bayaran', t: 'date', v: Y + '-12-31', r: 1 }
     ], async o => { const n = await call('yuran.tahunan', o); toast(n + ' bil yuran tahunan dijana'); show(T.v); return true; });
     /* Urus murid secara berkumpulan: admin letakkan murid pada kelas KAFA / Mengaji / Tusyen */
@@ -685,9 +739,9 @@ document.querySelectorAll('img.lgimg:not([src])').forEach(i => { i.src = IMG.log
         .signup(payload);
     }
     const TABS = {
-      Pentadbir: [['dash', 'Utama'], ['kafa', 'Kelas KAFA'], ['stu', 'Pelajar'], ['cls', 'Mengaji & Tusyen'], ['att', 'Kehadiran'], ['prog', 'Kemajuan'], ['exam', 'Peperiksaan'], ['bil', 'Yuran'], ['aging', 'Tunggakan'], ['pay', 'Bayaran'], ['users', 'Pengguna'], ['cuti', 'Cuti Guru'], ['jdl', 'Jadual'], ['alw', 'Elaun'], ['ann', 'Pengumuman'], ['aud', 'Audit']],
-      Guru: [['dash', 'Utama'], ['kafa', 'Kelas Saya'], ['stu', 'Murid Saya'], ['emg', 'Kecemasan'], ['att', 'Kehadiran'], ['prog', 'Kemajuan'], ['exam', 'Peperiksaan'], ['jdl', 'Jadual'], ['cuti', 'Cuti'], ['bil', 'Yuran'], ['alw', 'Elaun']],
-      'Ibu Bapa': [['dash', 'Utama'], ['kid', 'Anak'], ['hadir', 'Kehadiran'], ['kep', 'Keputusan'], ['kmj', 'Perkembangan'], ['sej', 'Rekod Lepas'], ['bil', 'Yuran']]
+      Pentadbir: [['dash', 'Utama'], ['kafa', 'Kelas KAFA'], ['stu', 'Pelajar'], ['cls', 'Mengaji & Tusyen'], ['att', 'Kehadiran'], ['prog', 'Kemajuan'], ['exam', 'Peperiksaan'], ['spbt', 'SPBT'], ['rph', 'RPH'], ['bil', 'Yuran'], ['aging', 'Tunggakan'], ['pay', 'Bayaran'], ['users', 'Pengguna'], ['cuti', 'Cuti Guru'], ['jdl', 'Jadual'], ['alw', 'Elaun'], ['ann', 'Pengumuman'], ['aud', 'Audit']],
+      Guru: [['dash', 'Utama'], ['kafa', 'Kelas Saya'], ['stu', 'Murid Saya'], ['emg', 'Kecemasan'], ['att', 'Kehadiran'], ['prog', 'Kemajuan'], ['exam', 'Peperiksaan'], ['spbt', 'SPBT'], ['rph', 'RPH'], ['jdl', 'Jadual'], ['cuti', 'Cuti'], ['bil', 'Yuran'], ['alw', 'Elaun']],
+      'Ibu Bapa': [['dash', 'Utama'], ['kid', 'Anak'], ['hadir', 'Kehadiran'], ['kep', 'Keputusan'], ['kmj', 'Perkembangan'], ['sej', 'Rekod Lepas'], ['spbt', 'Buku SPBT'], ['bil', 'Yuran']]
     };
     const show = v => {
       T.v = v;
@@ -761,7 +815,7 @@ document.querySelectorAll('img.lgimg:not([src])').forEach(i => { i.src = IMG.log
     V.dash = async () => {
       const [d, a] = await Promise.all([D('dash.get'), D('ann.list')]);
       const ann = '<h3>Pengumuman</h3>' + (a.length ? a.map(x => `<div class="card"><b>${esc(x.tajuk)}</b> <small>${esc(x.tarikh)}</small><p>${esc(x.mesej)}</p></div>`).join('') : '<p class="em">Tiada pengumuman</p>');
-      const tile = (x, i) => `<div class="dt" style="--i:${i}"><span>${esc(x[0])}</span><b${/^\d+$/.test(x[1]) ? ` data-n="${x[1]}"` : ''}>${esc(x[1])}</b></div>`;
+      const tile = (x, i) => `<div class="dt" style="--i:${i}"><span>${esc(x[0])}</span><b${/^\d+$/.test(x[1]) ? ` data-n="${x[1]}"` : ''}>${esc(x[1])}</b>${x[2] ? `<em>${esc(x[2])}</em>` : ''}</div>`;
       const B = (v, l, c) => `<button class="${c || ''}" data-a="go" data-v="${v}">${l}</button>`;
       clearInterval(V.dash.i);
       if (d.r === 'A') {
@@ -771,11 +825,12 @@ document.querySelectorAll('img.lgimg:not([src])').forEach(i => { i.src = IMG.log
         $('#main').innerHTML = `<div class="dA"><div class="dh"><div><small>PUSAT KAWALAN</small><h2>${esc(T.cfg.org)}</h2></div><div class="clk" id="clk"></div></div>
           ${al.length ? `<div class="al">${al.map(x => `<span>${x[1]}</span>${B(x[2], 'Semak')}`).join('')}</div>` : ''}${sk.length ? kes : ''}
           <div class="dgrid">${d.t.map(tile).join('')}</div>
+          <h4 class="yh">YURAN — KUTIPAN ${Y}</h4><div class="dgrid dgrid3">${d.yk.map(tile).join('')}</div><h4 class="yh">YURAN — TUNGGAKAN</h4><div class="dgrid dgrid3">${d.yt.map(tile).join('')}</div><p class="lg2">Jumlah tunggakan keseluruhan: <b>${esc(d.tt[0])}</b> (termasuk Tusyen <b>${esc(d.tt[1])}</b>)</p>
           <div class="dcols"><div class="dc"><h4>KUTIPAN 6 BULAN (RM)</h4>${bars(d.kut)}</div>
           <div class="dc"><h4>STATUS BIL BULAN INI</h4><div class="sg"><i style="flex:${pw};background:#14d98a"></i><i style="flex:${mn};background:#c9a227"></i><i style="flex:${bl};background:#ff5d73"></i></div><p class="lg2"><b style="color:#14d98a">●</b> Dibayar ${pw} &nbsp;<b style="color:#c9a227">●</b> Menunggu ${mn} &nbsp;<b style="color:#ff5d73">●</b> Belum ${bl}</p>${ring(d.hadir, 'Kehadiran bulan ini')}</div>
           <div class="dc"><h4>MURID KAFA MENGIKUT KELAS</h4>${[1, 2, 3, 4, 5].map(n => `<div class="kr"><b>Darjah ${n}</b>${d.kafa.filter(k => k[1] === n).map(k => `<span>${esc(k[0].split(' ').slice(1).join(' '))} <b>${k[2]}</b></span>`).join('')}</div>`).join('')}</div>
           <div class="dc"><h4>MENGAJI &amp; TUSYEN</h4>${d.kls.map(k => `<div class="kb"><span>${esc(k[0])}</span><i style="width:${Math.min(100, k[2] * 10)}%"></i><b>${k[2]}</b></div>`).join('') || '<p class="em">Tiada kelas</p>'}</div></div>
-          <div class="qa">${B('kafa', 'Kelas KAFA')}${B('stu', '+ Pelajar')}${B('bil', 'Yuran')}${B('exam', 'Peperiksaan')}${B('cuti', 'Cuti Guru')}${B('jdl', 'Jadual')}</div>${sk.length ? '' : kes}</div>${ann}`;
+          <div class="qa">${B('kafa', 'Kelas KAFA')}${B('stu', '+ Pelajar')}${B('bil', 'Yuran')}${B('exam', 'Peperiksaan')}${B('spbt', 'SPBT')}${B('rph', 'RPH')}${B('cuti', 'Cuti Guru')}${B('jdl', 'Jadual')}</div>${sk.length ? '' : kes}</div>${ann}`;
         const clk = () => { const e = $('#clk'); if (!e) return clearInterval(V.dash.i); const n = new Date(); e.innerHTML = n.toLocaleTimeString('ms-MY') + '<small>' + n.toLocaleDateString('ms-MY', { weekday: 'long', day: 'numeric', month: 'long' }) + '</small>'; };
         clk(); V.dash.i = setInterval(clk, 1000);
       } else if (d.r === 'G') {
@@ -787,7 +842,7 @@ document.querySelectorAll('img.lgimg:not([src])').forEach(i => { i.src = IMG.log
           ${d.kafa.length ? `<h3>🏫 Kelas KAFA saya</h3><div class="ggrid">${d.kafa.map(k => `<div class="gc"><div class="gt"><b>${esc(k.n)}</b><span class="c ok">${k.m} murid</span></div>${ring(k.h, 'Kehadiran bulan ini', '#14a38a')}<div class="gbt">${B('att', 'Ambil Kehadiran', 'p')}<button data-a="kr" data-id="${k.id}">Senarai murid</button>${k.dj <= 5 ? B('exam', 'Peperiksaan') : ''}</div></div>`).join('')}</div>` : ''}
           ${d.kls.length ? `<h3>📖 Kelas Mengaji &amp; Tusyen saya</h3><div class="ggrid">${d.kls.map(k => `<div class="gc"><div class="gt"><b>${esc(k.n)}</b><span class="c ${k.p === 'UPKK' ? 'bl' : 'wa'}">${k.p === 'UPKK' ? 'Tusyen' : 'Mengaji'}</span></div><p>${esc(k.j || 'Jadual belum ditetapkan')} • ${k.m} murid</p>${ring(k.h, 'Kehadiran bulan ini', '#0e8f8f')}<div class="gbt">${B('att', 'Ambil Kehadiran', 'p')}${B('prog', 'Kemajuan')}</div></div>`).join('')}</div>` : ''}
           ${!d.kafa.length && !d.kls.length ? '<p class="em">Anda belum ditetapkan ke mana-mana kelas. Sila hubungi pentadbir.</p>' : ''}
-          <div class="qa2">${B('cuti', '🏖 Mohon cuti')}${B('jdl', '📅 Jadual saya')}${B('stu', '👥 Murid saya')}</div></div>${ann}`;
+          <div class="qa2">${B('rph', '📝 RPH')}${B('cuti', '🏖 Mohon cuti')}${B('jdl', '📅 Jadual saya')}${B('stu', '👥 Murid saya')}</div></div>${ann}`;
       } else {
         $('#main').innerHTML = `<div class="dI"><div class="ih">${HERO_I}<div class="ihx"><small>PORTAL KELUARGA</small><h2>Assalamualaikum, ${esc(T.u.paparan || T.u.nama)}</h2><p>Semak kehadiran, keputusan dan yuran anak anda dengan mudah.</p></div></div>
           <div class="gs"><div><b data-n="${d.anak.length}">0</b><span>Anak</span></div><div><b>${RM(d.jum)}</b><span>Yuran belum dijelaskan</span></div><div><b data-n="${d.mn}">0</b><span>Bayaran sedang disemak</span></div></div>
@@ -999,9 +1054,9 @@ document.querySelectorAll('img.lgimg:not([src])').forEach(i => { i.src = IMG.log
       $('#hm').onchange = e => { T.bln = e.target.value; V.hadir(); };
     });
     V.kep = () => kidPage('Keputusan Peperiksaan', '', async st => {
-      const ex = await D('exam.list', { pelajarId: st.id }), c = T.cfg;
+      const [ex, vis] = await Promise.all([D('exam.list', { pelajarId: st.id }), D('exam.vis.get')]), c = T.cfg, tutup = vis.filter(v => !v.buka), nota = tutup.length ? `<p class="nt">🔒 Keputusan tahun ${tutup.map(v => v.tahun).join(', ')} belum dibuka kepada ibu bapa oleh pihak pusat.</p>` : '';
       ACT.pe = d => laporanExam(ex[d.i], st);
-      $('#po').innerHTML = ex.length ? ex.map((x, i) => `<div class="card kp"><div class="gt"><b>Peperiksaan Akhir Tahun ${x.tahun}</b>${x.pur == null ? '' : x.lulus ? '<span class="c ok">Lulus</span>' : '<span class="c no">Gagal</span>'}</div><p>${x.kelasNama ? 'Kelas ' + esc(x.kelasNama) + ' • ' : ''}Purata <b>${x.pur == null ? '-' : x.pur.toFixed(1)}</b> (Gred ${esc(x.gred || '-')}) • Kedudukan ${x.pos ? x.pos + ' daripada ' + x.bil : '-'}</p>${tbl([['s', 'Subjek'], ['m', 'Markah'], ['g', 'Gred']], c.subjek.map(s => ({ s, m: x.skor[s] ?? '-', g: x.skor[s] == null ? '-' : gredC(x.skor[s]) })))}<button data-a="pe" data-i="${i}">🖨 Cetak Slip Peperiksaan (PDF)</button></div>`).join('') : '<div class="em"><p>Belum ada keputusan peperiksaan untuk anak ini.</p></div>';
+      $('#po').innerHTML = nota + (ex.length ? ex.map((x, i) => `<div class="card kp"><div class="gt"><b>Peperiksaan Akhir Tahun ${x.tahun}</b>${x.pur == null ? '' : x.lulus ? '<span class="c ok">Lulus</span>' : '<span class="c no">Gagal</span>'}</div><p>${x.kelasNama ? 'Kelas ' + esc(x.kelasNama) + ' • ' : ''}Purata <b>${x.pur == null ? '-' : x.pur.toFixed(1)}</b> (Gred ${esc(x.gred || '-')}) • Kedudukan ${x.pos ? x.pos + ' daripada ' + x.bil : '-'}</p>${tbl([['s', 'Subjek'], ['m', 'Markah'], ['g', 'Gred']], c.subjek.map(s => ({ s, m: x.skor[s] ?? '-', g: x.skor[s] == null ? '-' : gredC(x.skor[s]) })))}<button data-a="pe" data-i="${i}">🖨 Cetak Slip Peperiksaan (PDF)</button></div>`).join('') : '<div class="em"><p>' + (tutup.length ? 'Keputusan peperiksaan belum dibuka. Sila rujuk guru atau pentadbir.' : 'Belum ada keputusan peperiksaan untuk anak ini.') + '</p></div>');
     });
     V.kmj = () => kidPage('Perkembangan Anak', '', async (st, ld) => {
       const r = await D('prog.list', { pelajarId: st.id });
@@ -1012,7 +1067,7 @@ document.querySelectorAll('img.lgimg:not([src])').forEach(i => { i.src = IMG.log
       $('#main').innerHTML = `
         <div class="bar"><h2>Yuran</h2>${AD ? '<span><button class="p" data-a="bg">Jana Bil</button> <button data-a="bt">Jana Yuran Tahunan</button> <button data-a="rm">Hantar Peringatan</button></span>' : ''}</div>
         <div class="row"><select id="fb">${mOpt('', 1)}</select><input id="fy" type="number" value="${Y}"><select id="fs">${opt([['', 'Semua status'], 'Belum Bayar', 'Separa', 'Menunggu Pengesahan', 'Sudah Bayar'], '')}</select><button class="p" id="ft">Tapis</button><button id="fx">CSV</button></div><div id="bo"></div><div id="tm"></div>`;
-      const c = [['pelajar', 'Pelajar'], ['program', 'Program'], ['bulan', 'Tempoh', tpm], ['jumlah', 'Jumlah', x => RM(x.jumlah) + (x.status === 'Separa' ? '<br><small>dibayar ' + RM(x.dibayar) + '</small>' : '')], ['akhir', 'Akhir'], ['status', 'Status', x => chip(x.status)]];
+      const c = [['pelajar', 'Pelajar'], ['program', 'Program'], ['bulan', 'Tempoh', tpm], ['jumlah', 'Jumlah', x => RM(x.jumlah) + (x.status === 'Separa' ? '<br><small>dibayar ' + RM(x.dibayar) + '</small>' : '') + pcn(x)], ['akhir', 'Akhir'], ['status', 'Status', x => chip(x.status)]];
       let r = [], cm = [];
       const ld = () => go(async () => {
         r = await D('bil.list', { bulan: $('#fb').value, tahun: $('#fy').value, status: $('#fs').value });
@@ -1027,7 +1082,7 @@ document.querySelectorAll('img.lgimg:not([src])').forEach(i => { i.src = IMG.log
       ACT.by = d => {
         const b = r[d.i], bk = baki(b), sep = b.program === 'Tahunan' && bk > b.jumlah / 2 + 0.001;
         form('Bayar ' + tpm(b) + ' — ' + esc(b.pelajar), [
-          { t: 'note', l: 'Jumlah bil: <b>' + RM(b.jumlah) + '</b>' + (b.dibayar > 0 ? ' • Telah dibayar: <b>' + RM(b.dibayar) + '</b>' : '') + ' • Baki: <b>' + RM(bk) + '</b><br>Pindahan ke: <b>' + esc(T.cfg.bank) + '</b>' + (T.cfg.qr ? '<br><img src="' + esc(T.cfg.qr) + '" alt="DuitNow QR" style="max-width:220px;width:100%;margin-top:8px;border-radius:8px;display:block">' : '') },
+          { t: 'note', l: 'Jumlah bil: <b>' + RM(b.jumlah) + '</b>' + (b.dibayar > 0 ? ' • Telah dibayar: <b>' + RM(b.dibayar) + '</b>' : '') + ' • Baki: <b>' + RM(bk) + '</b>' + (b.butiran && b.butiran.length ? '<br>Bayaran ini merangkumi: ' + b.butiran.map(k => esc(k[0]) + ' ' + RM(k[1])).join(', ') : '') + '<br>Pindahan ke: <b>' + esc(T.cfg.bank) + '</b>' + (T.cfg.qr ? '<br><img src="' + esc(T.cfg.qr) + '" alt="DuitNow QR" style="max-width:220px;width:100%;margin-top:8px;border-radius:8px;display:block">' : '') },
           ...(sep ? [{ k: 'mod', l: 'Cara bayaran', t: 'select', o: [['penuh', 'Bayar penuh (' + RM(bk) + ')'], ['separuh', 'Bayar separuh (' + RM(b.jumlah / 2) + '), selebihnya kemudian']] }] : []),
           { k: 'rujukan', l: 'No. rujukan transaksi', r: 1 },
           { k: 'fail', l: 'Bukti (PDF/JPG/PNG, maks 3MB)', t: 'file', r: 1 }
@@ -1080,7 +1135,7 @@ document.querySelectorAll('img.lgimg:not([src])').forEach(i => { i.src = IMG.log
       let r = [];
       const ld = () => go(async () => {
         r = await D('pay.list', { status: $('#pf').value });
-        $('#po').innerHTML = tbl([['tarikh', 'Tarikh'], ['pembayar', 'Pembayar'], ['pelajar', 'Pelajar'], ['program', 'Program'], ['jumlah', 'Jumlah', x => RM(x.jumlah)], ['kaedah', 'Kaedah', x => esc(x.kaedah || '') + (x.direkodNama ? '<br><small>direkod: ' + esc(x.direkodNama) + '</small>' : '')], ['rujukan', 'Rujukan'], ['fail', 'Bukti', x => x.fail ? `<a href="${esc(x.fail)}" target="_blank">Buka</a>` : '-'], ['catatan', 'Catatan', x => esc(x.catatan || '')], ['status', 'Status', x => chip(x.status)]], r, (x, i) => x.status === 'Menunggu' ? `<button class="p" data-a="pl" data-i="${i}">Lulus</button><button class="d" data-a="pt" data-i="${i}">Tolak</button>` : x.status === 'Diluluskan' ? `<button data-a="rc" data-id="${x.id}">Resit</button>` : '');
+        $('#po').innerHTML = tbl([['tarikh', 'Tarikh'], ['pembayar', 'Pembayar'], ['pelajar', 'Pelajar'], ['program', 'Program'], ['jumlah', 'Jumlah', x => RM(x.jumlah)], ['butiran', 'Perkara bil', x => x.butiran && x.butiran.length ? '<small>' + x.butiran.map(k => esc(k[0]) + ' ' + RM(k[1])).join('<br>') + '</small>' : '-'], ['kaedah', 'Kaedah', x => esc(x.kaedah || '') + (x.direkodNama ? '<br><small>direkod: ' + esc(x.direkodNama) + '</small>' : '')], ['rujukan', 'Rujukan'], ['fail', 'Bukti', x => x.fail ? `<a href="${esc(x.fail)}" target="_blank">Buka</a>` : '-'], ['catatan', 'Catatan', x => esc(x.catatan || '')], ['status', 'Status', x => chip(x.status)]], r, (x, i) => x.status === 'Menunggu' ? `<button class="p" data-a="pl" data-i="${i}">Lulus</button><button class="d" data-a="pt" data-i="${i}">Tolak</button>` : x.status === 'Diluluskan' ? `<button data-a="rc" data-id="${x.id}">Resit</button>` : '');
       });
       const dec = (l, lulus) => d => form((lulus ? 'Lulus' : 'Tolak'), [{ k: 'catatan', l: 'Catatan', t: 'textarea', r: !lulus }], async o => {
         await call('pay.decide', { id: r[d.i].id, lulus, catatan: o.catatan });
@@ -1180,25 +1235,216 @@ document.querySelectorAll('img.lgimg:not([src])').forEach(i => { i.src = IMG.log
     };
     /* ===== Peperiksaan akhir tahun (Darjah 1-5): admin / guru kelas isi markah ===== */
     V.exam = async () => {
-      const AD = T.u.peranan === 'Pentadbir', k = (await D('kafa.list')).filter(c => c.dj <= 5 && (AD || c.guruId === T.u.id));
-      $('#main').innerHTML = `<h2>Peperiksaan Akhir Tahun</h2><p class="nt">Darjah 1 hingga 5 • ${T.cfg.subjek.length} subjek, markah penuh 100. Kosongkan markah jika murid tidak hadir. Gred: ${(T.cfg.gred || []).map(g => g[1] + ' ' + g[0] + '+').join(' • ')}.</p>` + (k.length ? `<div class="row"><select id="ek">${opt(k.map(c => [c.id, kfl(c) + ' (' + c.murid + ' murid)']))}</select><input id="ey" type="number" value="${Y}"><button class="p" id="eb">Muat</button></div><div id="eo"></div>` : '<p class="em">Tiada kelas KAFA Darjah 1-5 yang boleh anda urus. Pentadbir menetapkan guru kelas di tab Kelas KAFA.</p>');
+      const AD = T.u.peranan === 'Pentadbir', k = (await D('kafa.list')).filter(c => c.dj <= 5 && (AD || c.guruId === T.u.id)), mod = T.exm || 'markah';
+      $('#main').innerHTML = `<div class="bar"><h2>Peperiksaan Akhir Tahun</h2>${AD ? '<button id="evb">...</button>' : ''}</div><p class="nt">Darjah 1 hingga 5 • ${T.cfg.subjek.length} subjek, markah penuh 100. Kosongkan markah jika murid tidak hadir. Gred: ${(T.cfg.gred || []).map(g => g[1] + ' ' + g[0] + '+').join(' • ')}.</p>` + (k.length ? `<div class="row"><button data-a="exm" data-m="markah" class="${mod === 'markah' ? 'p' : ''}">✏️ Masukkan / Betulkan Markah</button><button data-a="exm" data-m="rank" class="${mod === 'rank' ? 'p' : ''}">🏆 Senarai Kedudukan Kelas</button></div><div class="row"><select id="ek">${opt(k.map(c => [c.id, kfl(c) + ' (' + c.murid + ' murid)']), T.ek)}</select><input id="ey" type="number" value="${T.ey || Y}"><button class="p" id="eb">Muat</button></div><div id="eo"></div>` : '<p class="em">Tiada kelas KAFA Darjah 1-5 yang boleh anda urus. Pentadbir menetapkan guru kelas di tab Kelas KAFA.</p>');
+      ACT.exm = d => { T.ek = $('#ek') && $('#ek').value; T.ey = $('#ey') && $('#ey').value; T.exm = d.m; V.exam(); };
+      /* Satu butang: buka / tutup keputusan peperiksaan kepada SEMUA ibu bapa bagi tahun dipilih */
+      let buka = true;
+      const visUp = async () => {
+        if (!AD || !$('#evb')) return;
+        const v = await call('exam.vis.get'), x = v.find(a => a.tahun === +$('#ey').value); buka = x ? x.buka : true;
+        $('#evb').textContent = buka ? '🔓 Keputusan DIBUKA kepada ibu bapa — tekan untuk tutup' : '🔒 Keputusan DITUTUP daripada ibu bapa — tekan untuk buka'; $('#evb').className = buka ? '' : 'd';
+      };
+      if (AD) $('#evb').onclick = () => go(async () => { await call('exam.vis.set', { tahun: $('#ey').value, buka: !buka }); await visUp(); toast(buka ? 'Ibu bapa kini boleh melihat keputusan tahun ' + $('#ey').value : 'Keputusan tahun ' + $('#ey').value + ' disembunyikan daripada ibu bapa'); });
       if (!k.length) return;
-      const calc = () => document.querySelectorAll('#eo tbody tr').forEach(tr => { const v = [...tr.querySelectorAll('input[data-s]')].map(i => i.value).filter(x => x !== '').map(Number), p = v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; tr.querySelector('.pu').textContent = p == null ? '-' : p.toFixed(1); tr.querySelector('.gr').textContent = p == null ? '-' : gredC(p); });
+      if (AD) { $('#ey').onchange = () => go(visUp); go(visUp); }
+      const calc = () => document.querySelectorAll('#eo tbody tr').forEach(tr => { const v = [...tr.querySelectorAll('input[data-s]')].map(i => i.value).filter(x => x !== '').map(Number), p = v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; const pu = tr.querySelector('.pu'); if (!pu) return; pu.textContent = p == null ? '-' : p.toFixed(1); tr.querySelector('.gr').textContent = p == null ? '-' : gredC(p); });
       ACT.ep = d => go(async () => {
         const [l, s] = await Promise.all([call('exam.list', { pelajarId: d.id, tahun: $('#ey').value }), D('stu.list')]);
         if (!l.length) return toast('Simpan markah murid ini dahulu', 1);
         laporanExam(l[0], s.find(x => x.id === d.id));
       });
+      /* --- Mod 1: masukkan / betulkan markah (jadual boleh disunting terus) --- */
       const muat = () => go(async () => {
         const g = await call('exam.get', { kelasKafa: $('#ek').value, tahun: $('#ey').value });
-        $('#eo').innerHTML = g.murid.length ? `<div class="tw"><table class="ex"><thead><tr><th>Murid</th>${g.subjek.map(x => `<th>${esc(x)}</th>`).join('')}<th>Purata</th><th>Gred</th><th>Ulasan guru (pilihan)</th><th></th></tr></thead><tbody>${g.murid.map(m => `<tr data-id="${m.id}"><td>${esc(m.nama)}<small>${esc(m.noPel)}</small></td>${g.subjek.map(x => `<td><input type="number" min="0" max="100" step="any" data-s="${esc(x)}" value="${m.skor[x] ?? ''}"></td>`).join('')}<td class="pu">-</td><td class="gr">-</td><td><input type="text" class="ul" maxlength="200" placeholder="Biar kosong untuk ulasan automatik" value="${esc(m.ulasan || '')}"></td><td><button data-a="ep" data-id="${m.id}">🖨</button></td></tr>`).join('')}</tbody></table></div><button class="p" id="es">Simpan Markah</button>` : '<p class="em">Tiada murid dalam kelas ini</p>';
+        $('#eo').innerHTML = g.murid.length ? `<div class="tw"><table class="ex"><thead><tr><th>Murid</th>${g.subjek.map(x => `<th>${esc(x)}</th>`).join('')}<th>Purata</th><th>Gred</th><th>Ulasan guru (pilihan)</th><th></th></tr></thead><tbody>${g.murid.map(m => `<tr data-id="${m.id}"><td>${esc(m.nama)}<small>${esc(m.noPel)}</small></td>${g.subjek.map(x => `<td><input type="number" min="0" max="100" step="any" data-s="${esc(x)}" value="${m.skor[x] ?? ''}"></td>`).join('')}<td class="pu">-</td><td class="gr">-</td><td><input type="text" class="ul" maxlength="200" placeholder="Biar kosong untuk ulasan automatik" value="${esc(m.ulasan || '')}"></td><td><button data-a="ep" data-id="${m.id}">🖨</button></td></tr>`).join('')}</tbody></table></div><button class="p" id="es">Simpan Markah</button> <small>Tersalah isi? Ubah nombor di atas dan tekan Simpan, atau guna <b>Senarai Kedudukan</b> &gt; Edit.</small>` : '<p class="em">Tiada murid dalam kelas ini</p>';
         calc();
         if (g.murid.length) $('#es').onclick = () => go(async () => {
           const rows = [...document.querySelectorAll('#eo tbody tr')].map(tr => ({ pelajarId: tr.dataset.id, ulasan: tr.querySelector('input.ul').value, skor: Object.fromEntries([...tr.querySelectorAll('input[data-s]')].map(i => [i.dataset.s, i.value])) }));
           const n = await call('exam.save', { kelasKafa: $('#ek').value, tahun: $('#ey').value, rows }); toast('Markah ' + n + ' murid disimpan');
         });
       });
-      $('#eb').onclick = muat; $('#eo').oninput = calc; muat();
+      /* --- Mod 2: senarai markah sekelas mengikut kedudukan + edit --- */
+      let G = null;
+      const fm = v => v == null ? '-' : (+v).toFixed(1), medal = p => p == null ? '-' : p === 1 ? '🥇 1' : p === 2 ? '🥈 2' : p === 3 ? '🥉 3' : p;
+      const rankTbl = (g, pr) => `<table class="${pr ? 'ext rkp' : 'ex rk'}"><thead><tr><th>Ked.</th><th>Murid</th>${g.subjek.map(s => `<th>${esc(s)}</th>`).join('')}<th>Jumlah</th><th>Purata</th><th>Gred</th>${pr ? '' : '<th></th>'}</tr></thead><tbody>${g.murid.map((m, i) => `<tr class="${m.pur != null && !m.lulus ? 'gagal' : ''}"><td><b>${pr ? (m.pos ?? '-') : medal(m.pos)}</b></td><td>${esc(m.nama)}${pr ? '' : `<small>${esc(m.noPel)}</small>`}</td>${g.subjek.map(s => `<td>${m.skor[s] ?? '-'}</td>`).join('')}<td>${m.jml ?? '-'}</td><td class="pu">${fm(m.pur)}</td><td class="gr">${esc(m.gred || '-')}</td>${pr ? '' : `<td><button data-a="exe" data-i="${i}">✏️ Edit</button></td>`}</tr>`).join('')}</tbody><tfoot><tr><td colspan="2">Purata kelas</td>${g.stat.map(x => `<td>${fm(x.purata)}</td>`).join('')}<td></td><td>${fm(g.purKelas)}</td><td></td>${pr ? '' : '<td></td>'}</tr><tr><td colspan="2">Markah tertinggi</td>${g.stat.map(x => `<td>${x.tinggi ?? '-'}</td>`).join('')}<td></td><td></td><td></td>${pr ? '' : '<td></td>'}</tr></tfoot></table>`;
+      const rank = () => go(async () => {
+        const g = G = await call('exam.kelas', { kelasKafa: $('#ek').value, tahun: $('#ey').value }); g.kid = $('#ek').value;
+        $('#eo').innerHTML = g.murid.length ? `<p class="nt">Kelas <b>${esc(kfl({ dj: g.kelas.split(' ')[0], kumpulan: g.kelas.split(' ').slice(1).join(' ') }))}</b> • Tahun ${g.tahun} • ${g.bil} daripada ${g.jumlahMurid} murid telah ada markah • Lulus ${g.lulus} • Purata kelas <b>${fm(g.purKelas)}</b>. Kedudukan ikut purata (markah sama = kedudukan sama).</p><div class="row noprint"><button id="xp">🖨 Cetak Senarai</button><button id="xc">CSV</button></div><div class="tw">${rankTbl(g)}</div>` : '<p class="em">Tiada murid dalam kelas ini</p>';
+        if (!g.murid.length) return;
+        $('#xp').onclick = () => {
+          const kl = 'Darjah ' + g.kelas, nm = String(T.cfg.penuh || T.cfg.org || '').toUpperCase(), tk = tkh(td());
+          const sub = g.murid.filter(m => m.pur != null);
+          const sel = n => n == null ? '—' : n;
+          const body = g.murid.map(m => `<tr class="${m.pur != null && !m.lulus ? 'gagal' : ''}"><td>${m.pos ?? '-'}</td><td>${esc(m.nama)}</td>${g.subjek.map(s => `<td>${m.skor[s] ?? '-'}</td>`).join('')}<td class="jm">${m.jml ?? '-'}</td><td class="pr">${fm(m.pur)}</td><td class="gd">${esc(m.gred || '-')}</td></tr>`).join('');
+          const html = `<div class="rkx" id="rkx">
+            <div class="krt"><img src="${IMG.logo}" alt=""><div class="ktt"><div class="key">Rekod Prestasi Akademik • Peperiksaan Akhir Tahun</div><h1>${esc(nm)}</h1><div class="ksb">Senarai Markah &amp; Kedudukan Dalam Kelas</div></div>
+              <div class="kmt"><div>Kelas: <b>${esc(kl)}</b></div><div>Sesi / Tahun: <b>${g.tahun}</b></div><div>Tarikh Cetakan: <b>${esc(tk)}</b></div></div></div>
+            <div class="kbx"><span><b>Kelas:</b> ${esc(kl)} (${g.tahun})</span><span><b>Purata Keseluruhan Kelas:</b> ${fm(g.purKelas)}</span><span><b>Status Kelulusan:</b> Lulus ${g.lulus}/${g.bil}</span></div>
+            <table><thead><tr><th>Ked.</th><th>Murid</th>${g.subjek.map(s => `<th>${esc(s)}</th>`).join('')}<th>Jumlah</th><th>Purata</th><th>Gred</th></tr></thead>
+              <tbody>${body}</tbody>
+              <tfoot><tr><td colspan="2" style="text-align:left;padding-left:12px">Purata kelas</td>${g.stat.map(x => `<td>${fm(x.purata)}</td>`).join('')}<td>—</td><td>${fm(g.purKelas)}</td><td>—</td></tr>
+              <tr><td colspan="2" style="text-align:left;padding-left:12px">Markah tertinggi</td>${g.stat.map(x => `<td>${sel(x.tinggi)}</td>`).join('')}<td>—</td><td>—</td><td>—</td></tr></tfoot></table>
+            <p class="kcr"><b>Catatan Rekod:</b> Dicetak pada ${esc(tk)} • Purata kelas ${fm(g.purKelas)} • Lulus: ${g.lulus}/${g.bil}</p>
+            <div class="ksg"><div><b>Disediakan oleh:</b>Guru Kelas ${esc(kl)}</div><div><b>Disahkan oleh:</b>Ketua Guru KAFA / Guru Besar</div></div>
+            <div class="kfo"><span>${esc(T.cfg.penuh || T.cfg.org)} • Senarai Markah &amp; Kedudukan Peperiksaan Akhir Tahun (${esc(kl)} - ${g.tahun})</span><span>${sub.length} / ${g.jumlahMurid} murid</span></div></div>
+            <div class="bt noprint"><button class="p" id="rkp">🖨 Cetak / Simpan PDF</button></div>`;
+          info('', html, 1);
+          const dl = $('#dlg'); dl.classList.add('rkdlg');
+          /* kertas A4 MELINTANG hanya semasa cetak senarai ini (slip lain kekal menegak) */
+          let st = null; const off = () => { if (st) { st.remove(); st = null; } };
+          $('#rkp').onclick = () => { off(); st = document.createElement('style'); st.textContent = '@page{size:A4 landscape;margin:10mm 12mm}'; document.head.appendChild(st); print(); };
+          window.addEventListener('afterprint', off, { once: true }); dl.addEventListener('close', off, { once: true });
+        };
+        $('#xc').onclick = () => csv('kedudukan-' + g.kelas, [['pos', 'Kedudukan'], ['nama', 'Nama'], ['noPel', 'ID'], ...g.subjek.map((s, i) => ['s' + i, s]), ['jml', 'Jumlah'], ['pur', 'Purata'], ['gred', 'Gred']], g.murid.map(m => ({ pos: m.pos ?? '', nama: m.nama, noPel: m.noPel, ...Object.fromEntries(g.subjek.map((s, i) => ['s' + i, m.skor[s] ?? ''])), jml: m.jml ?? '', pur: m.pur == null ? '' : m.pur.toFixed(1), gred: m.gred })));
+      });
+      ACT.exe = d => {
+        const m = G.murid[d.i];
+        form('Edit markah — ' + esc(m.nama), [
+          { t: 'note', l: 'Betulkan markah yang tersalah isi (0–100). Kosongkan jika murid tidak hadir. Perubahan direkod dalam Audit.' },
+          ...G.subjek.map((s, i) => ({ k: 's' + i, l: s, t: 'number', v: m.skor[s] ?? '' })),
+          { k: 'ulasan', l: 'Ulasan guru (pilihan)', v: m.ulasan }
+        ], async o => {
+          await call('exam.edit', { kelasKafa: G.kid, tahun: G.tahun, pelajarId: m.pelajarId, ulasan: o.ulasan, skor: Object.fromEntries(G.subjek.map((s, i) => [s, o['s' + i]])) });
+          toast('Markah dikemas kini'); rank(); return true;
+        });
+      };
+      const papar = () => mod === 'rank' ? rank() : muat();
+      $('#eb').onclick = papar; $('#eo').oninput = calc; papar();
+    };
+    /* ===== SPBT: buku teks (Pentadbir rekod; guru & ibu bapa lihat) ===== */
+    const fd = s => s ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(2, 4) : '';
+    V.spbt = async () => {
+      const R = T.u.peranan, AD = R === 'Pentadbir', IB = R === 'Ibu Bapa', bk = T.cfg.spbt || [];
+      const kf = IB ? [] : (await D('kafa.list')).filter(x => x.dj <= 5 && (AD || x.guruId === T.u.id));
+      const st = v => v && v.a ? `<div class="sbc"><span class="c ok">✔ ${fd(v.a)}</span>${v.p ? `<span class="c bl">↩ ${fd(v.p)}</span>` : '<span class="c wa">belum pulang</span>'}</div>` : '<span class="em">—</span>';
+      $('#main').innerHTML = `<div class="bar"><h2>SPBT — Buku Teks</h2></div><p class="nt">✔ tarikh = buku diambil • ↩ tarikh = buku dipulangkan. ${AD ? 'Tekan <b>Kemas kini</b> pada murid untuk menanda buku yang diberi / dipulangkan.' : 'Paparan sahaja. Rekod dikemas kini oleh pentadbir.'}</p>
+        <div class="row">${IB ? '' : `<select id="sbk">${opt([['', 'Semua kelas'], ...kf.map(x => [x.id, kfl(x)])], '')}</select><input id="sbq" placeholder="Cari nama murid...">`}<input id="sby" type="number" value="${Y}"><button class="p" id="sbt">Muat</button>${IB ? '' : '<button id="sbx">CSV</button>'}${AD ? '<button data-a="sbb">✔ Tanda serentak satu kelas</button>' : ''}</div><div id="sbo"></div>`;
+      let r = [], cur = [];
+      const draw = () => {
+        const q = IB ? '' : norm($('#sbq').value); cur = r.filter(x => !q || norm(x.nama + ' ' + x.noPel).includes(q));
+        if (IB) { $('#sbo').innerHTML = r.length ? r.map(x => `<div class="card"><b>${esc(x.nama)}</b> <small>Kelas ${esc(x.kelasNama)}</small>${tbl([['n', 'Buku'], ['a', 'Diambil', y => y.v.a ? '✔ ' + fd(y.v.a) : '—'], ['p', 'Dipulangkan', y => y.v.p ? '↩ ' + fd(y.v.p) : (y.v.a ? '<small>belum</small>' : '—')]], bk.map(n => ({ n, v: x.buku[n] || {} })))}</div>`).join('') : '<p class="em">Tiada rekod murid.</p>'; return; }
+        const c = [['nama', 'Murid', x => esc(x.nama) + '<br><small>' + esc(x.noPel) + '</small>'], ['kelasNama', 'Kelas'], ...bk.map(n => [n, n, x => st(x.buku[n])]), ['r', 'Ringkasan', x => { const a = bk.filter(n => (x.buku[n] || {}).a).length, p = bk.filter(n => (x.buku[n] || {}).p).length; return `<small>Diambil ${a}/${bk.length}<br>Pulang ${p}/${bk.length}</small>`; }]];
+        $('#sbo').innerHTML = tbl(c, cur, AD ? (x, i) => `<button class="p" data-a="sbe" data-i="${i}">Kemas kini</button>` : null);
+      };
+      const ld = () => go(async () => { r = await call('spbt.list', { tahun: $('#sby').value, kelasKafa: IB ? '' : $('#sbk').value }); r.th = $('#sby').value; draw(); });
+      $('#sbt').onclick = ld; if (!IB) { $('#sbq').oninput = draw; $('#sbk').onchange = ld; $('#sbx').onclick = () => csv('spbt-' + $('#sby').value, [['nama', 'Nama'], ['kelasNama', 'Kelas'], ...bk.flatMap((n, i) => [['a' + i, n + ' (ambil)'], ['p' + i, n + ' (pulang)']])], cur.map(x => ({ nama: x.nama, kelasNama: x.kelasNama, ...Object.fromEntries(bk.flatMap((n, i) => [['a' + i, (x.buku[n] || {}).a || ''], ['p' + i, (x.buku[n] || {}).p || '']])) }))); }
+      ACT.sbb = () => { const kid = $('#sbk').value; if (!kid) return toast('Pilih satu kelas dahulu', 1); const c = kf.find(x => x.id === kid);
+        form('Tanda serentak — ' + esc(kfl(c)), [{ t: 'note', l: 'Menanda <b>semua ' + bk.length + ' buku</b> bagi semua murid dalam kelas ini. Buku yang sudah ditanda tidak diubah. Pemulangan hanya untuk buku yang sudah diambil.' }, { k: 'jenis', l: 'Tindakan', t: 'select', o: [['a', 'Semua buku DIAMBIL'], ['p', 'Semua buku DIPULANGKAN']] }, { k: 'tarikh', l: 'Tarikh', t: 'date', v: td(), r: 1 }],
+          async o => { const n = await call('spbt.bulk', { kelasKafa: kid, tahun: $('#sby').value, jenis: o.jenis, tarikh: o.tarikh }); toast(n + ' murid dikemas kini'); ld(); return true; }); };
+      ACT.sbe = d => {
+        const x = cur[d.i], dl = $('#dlg'); dl.className = 'wide';
+        dl.innerHTML = `<form id="sbf"><h3>SPBT ${esc(r.th)} — ${esc(x.nama)}</h3><p class="nt">Tanda <b>Diambil</b> pada hari pengambilan dan <b>Dipulang</b> apabila buku dikembalikan. Tarikh diisi automatik (hari ini) dan boleh ditukar.</p><div class="tw"><table class="sbt"><thead><tr><th>Buku</th><th>Diambil</th><th>Tarikh ambil</th><th>Dipulang</th><th>Tarikh pulang</th></tr></thead><tbody>${bk.map((n, i) => { const v = x.buku[n] || {}; return `<tr><td><b>${esc(n)}</b></td><td><input type="checkbox" data-i="${i}" data-t="a"${v.a ? ' checked' : ''}></td><td><input type="date" data-i="${i}" data-d="a" value="${esc(v.a || '')}"></td><td><input type="checkbox" data-i="${i}" data-t="p"${v.p ? ' checked' : ''}${v.a ? '' : ' disabled'}></td><td><input type="date" data-i="${i}" data-d="p" value="${esc(v.p || '')}"></td></tr>`; }).join('')}</tbody></table></div><div class="bt"><button type="button" id="sba">Semua diambil</button><button type="button" id="sbp">Semua dipulang</button><button type="button" id="fc">Batal</button><button class="p">Simpan</button></div></form>`;
+        const q = (i, t) => dl.querySelector(`input[data-i="${i}"][data-t="${t}"]`), dt = (i, t) => dl.querySelector(`input[data-i="${i}"][data-d="${t}"]`);
+        const setA = (i, on, v) => { q(i, 'a').checked = on; dt(i, 'a').value = on ? (v || dt(i, 'a').value || td()) : ''; q(i, 'p').disabled = !on; if (!on) { q(i, 'p').checked = false; dt(i, 'p').value = ''; } };
+        const setP = (i, on, v) => { q(i, 'p').checked = on; dt(i, 'p').value = on ? (v || dt(i, 'p').value || td()) : ''; };
+        $('#sbf').onchange = e => { const t = e.target, i = t.dataset.i; if (t.dataset.t === 'a') setA(i, t.checked); else if (t.dataset.t === 'p') setP(i, t.checked); else if (t.dataset.d === 'a') setA(i, !!t.value, t.value); else if (t.dataset.d === 'p') setP(i, !!t.value, t.value); };
+        $('#sba').onclick = () => bk.forEach((n, i) => { if (!q(i, 'a').checked) setA(i, true); });
+        $('#sbp').onclick = () => bk.forEach((n, i) => { if (q(i, 'a').checked && !q(i, 'p').checked) setP(i, true); });
+        $('#fc').onclick = () => dl.close();
+        $('#sbf').onsubmit = e => { e.preventDefault(); go(async () => {
+          const buku = {}; bk.forEach((n, i) => { if (q(i, 'a').checked) buku[n] = { a: dt(i, 'a').value, p: q(i, 'p').checked ? dt(i, 'p').value : '' }; });
+          await call('spbt.save', { pelajarId: x.pelajarId, tahun: r.th, buku }); toast('SPBT dikemas kini'); dl.close(); ld();
+        }); };
+        if (!dl.open) dl.showModal();
+      };
+      ld();
+    };
+    /* ===== RPH: rancangan pengajaran harian + 5 gaya kertas A4 ===== */
+    const GAYA = ['Hijau Emas (Klasik)', 'Biru Laut', 'Bunga Merah Jambu', 'Ungu Bintang', 'Pelangi Ceria'];
+    const rpStar = (cx, cy, R, r, n, rot = 0) => { const p = []; for (let i = 0; i < n * 2; i++) { const a = rot + Math.PI * i / n - Math.PI / 2, q = i % 2 ? r : R; p.push((cx + q * Math.cos(a)).toFixed(1) + ',' + (cy + q * Math.sin(a)).toFixed(1)); } return `<polygon points="${p.join(' ')}"/>`; };
+    const rpFl = (cx, cy, r, col, mid) => Array.from({ length: 6 }, (_, i) => `<ellipse cx="${cx}" cy="${cy - r}" rx="${(r * .55).toFixed(1)}" ry="${r}" transform="rotate(${i * 60} ${cx} ${cy})" fill="${col}"/>`).join('') + `<circle cx="${cx}" cy="${cy}" r="${(r * .45).toFixed(1)}" fill="${mid}"/>`;
+    const rpDeco = g => {
+      const W = b => `<svg class="dc" viewBox="0 0 210 297" preserveAspectRatio="none">${b}</svg>`;
+      if (g === 1) { const k = `<path d="M0 0H24A24 24 0 0 1 0 24Z" fill="#0b6b3a"/><circle cx="0" cy="0" r="19" fill="none" stroke="#c9a227" stroke-width="1.2"/><circle cx="0" cy="0" r="14" fill="none" stroke="#c9a227" stroke-width=".6"/>`;
+        return W(`<g fill="#c9a227" opacity=".08">${rpStar(105, 160, 78, 52, 8)}</g><g fill="#0b6b3a" opacity=".05">${rpStar(105, 160, 78, 52, 8, Math.PI / 8)}</g><g>${k}</g><g transform="translate(210 0) scale(-1 1)">${k}</g><g transform="translate(0 297) scale(1 -1)">${k}</g><g transform="translate(210 297) scale(-1 -1)">${k}</g><g fill="#c9a227" opacity=".75">${Array.from({ length: 15 }, (_, i) => rpStar(35 + i * 10, 291.5, 2.2, 1, 8)).join('')}</g>`); }
+      if (g === 2) return W(`<g fill="none" stroke="#1e88c9" stroke-width="1.6" opacity=".06"><circle cx="105" cy="160" r="75"/><circle cx="105" cy="160" r="55"/><circle cx="105" cy="160" r="35"/></g><path d="M0 284Q26 276 52 284T105 284T158 284T210 284V297H0Z" fill="#5bb8e8" opacity=".4"/><path d="M0 289Q26 282 52 289T105 289T158 289T210 289V297H0Z" fill="#1e88c9" opacity=".35"/><g fill="none" stroke="#5bb8e8" stroke-width=".7" opacity=".7"><circle cx="12" cy="285" r="3"/><circle cx="198" cy="287" r="4"/><circle cx="190" cy="278" r="2"/><circle cx="14" cy="60" r="2.5"/><circle cx="197" cy="120" r="3"/><circle cx="196" cy="108" r="1.6"/></g>`);
+      if (g === 3) { const L = (x, y, a) => `<ellipse cx="${x}" cy="${y}" rx="2.4" ry="6" transform="rotate(${a} ${x} ${y})" fill="#7cb342" opacity=".85"/>`;
+        return W(`<g opacity=".06">${rpFl(105, 160, 60, '#c2185b', '#f9a825')}</g><g>${L(15, 17, 60)}${L(9, 21, -20)}${rpFl(7, 7, 5, '#f48fb1', '#f9a825')}${rpFl(19, 11, 3.2, '#f06292', '#fff176')}</g><g>${L(196, 283, 60)}${L(201, 279, -20)}${rpFl(204, 291, 5, '#f48fb1', '#f9a825')}${rpFl(192, 292, 3.2, '#f06292', '#fff176')}</g><g>${rpFl(204, 8, 3.5, '#f8bbd0', '#f9a825')}${rpFl(6, 290, 3.5, '#f8bbd0', '#f9a825')}</g>`); }
+      if (g === 4) return W(`<path d="M135 100A60 60 0 1 0 135 220A48 48 0 1 1 135 100Z" fill="#e0b341" opacity=".09"/><g fill="#e0b341" opacity=".5">${[[14, 70, 3], [196, 90, 2.4], [18, 150, 2], [194, 175, 3], [12, 230, 2.4], [198, 250, 2], [190, 52, 1.6], [24, 112, 1.6]].map(s => rpStar(s[0], s[1], s[2], s[2] * .42, 4)).join('')}</g><path d="M6 297v-9a9 9 0 0 1 18 0v9zM44 297v-7a16 16 0 0 1 32 0v7zM100 297v-8a22 22 0 0 1 44 0v8zM170 297v-7a16 16 0 0 1 32 0v7z" fill="#5b2a9e" opacity=".13"/><rect x="28" y="274" width="3" height="23" fill="#5b2a9e" opacity=".13"/><rect x="179" y="274" width="3" height="23" fill="#5b2a9e" opacity=".13"/>`);
+      return W(`<path d="M0 291Q50 276 105 287T210 281V297H0Z" fill="#8bc34a" opacity=".4"/><g transform="translate(63.2 83.2) scale(.72)" fill="none" stroke-width="2.6" opacity=".75"><path d="M168 297a22 22 0 0 1 44 0" stroke="#ef5350"/><path d="M171 297a19 19 0 0 1 38 0" stroke="#fbc02d"/><path d="M174 297a16 16 0 0 1 32 0" stroke="#43a047"/><path d="M177 297a13 13 0 0 1 26 0" stroke="#1e88e5"/></g><g fill="#fff" stroke="#80deea" stroke-width=".5"><ellipse cx="22" cy="288" rx="9" ry="4"/><ellipse cx="29" cy="286" rx="6" ry="4"/></g>${[[12, 70, '#ef5350'], [198, 95, '#1e88e5'], [16, 140, '#fbc02d'], [196, 170, '#43a047'], [14, 215, '#8e24aa'], [197, 230, '#ff7043'], [192, 55, '#fbc02d'], [20, 105, '#26a69a']].map(s => `<circle cx="${s[0]}" cy="${s[1]}" r="2.4" fill="${s[2]}" opacity=".7"/>`).join('')}<g fill="#fbc02d" opacity=".12">${rpStar(105, 160, 70, 30, 12)}</g>`);
+    };
+    const rpHd = g => {
+      const V = b => `<svg viewBox="0 0 120 60" preserveAspectRatio="xMaxYMid slice">${b}</svg>`;
+      return g === 1 ? V(`<g fill="#c9a227" opacity=".55">${rpStar(100, 30, 26, 15, 8)}${rpStar(60, 14, 9, 5, 8)}${rpStar(66, 48, 7, 4, 8)}</g>`)
+        : g === 2 ? V(`<g fill="none" stroke="#fff" opacity=".5" stroke-width="1.5"><circle cx="100" cy="22" r="14"/><circle cx="76" cy="44" r="9"/><circle cx="112" cy="50" r="6"/></g>`)
+        : g === 3 ? V(`<g opacity=".9">${rpFl(100, 28, 15, '#fff', '#f9a825')}${rpFl(70, 46, 8, '#fff7', '#f9a825')}${rpFl(72, 12, 6, '#fff9', '#f9a825')}</g>`)
+        : g === 4 ? V(`<path d="M100 8A22 22 0 1 0 100 52A17 17 0 1 1 100 8Z" fill="#e0b341"/><g fill="#e0b341">${rpStar(70, 18, 6, 2.5, 4)}${rpStar(58, 42, 4, 1.8, 4)}${rpStar(112, 30, 4, 1.8, 4)}</g>`)
+        : V(`<g fill="none" stroke-width="5"><path d="M64 60a40 40 0 0 1 80 0" stroke="#ef5350"/><path d="M72 60a32 32 0 0 1 64 0" stroke="#fb8c00"/><path d="M80 60a24 24 0 0 1 48 0" stroke="#43a047"/><path d="M88 60a16 16 0 0 1 32 0" stroke="#1e88e5"/></g>`);
+    };
+    const rphKertas = (x = {}, g = 1, pv) => {
+      const c = T.cfg, e = esc, hr = x.tarikh ? ((c.hari || [])[(new Date(x.tarikh + 'T12:00:00').getDay() + 6) % 7] || '') + ', ' + tkh(x.tarikh) : '';
+      const S = (n, ic, v, k, fl) => `<div class="rps k${k}" style="flex:${fl}"><h4>${ic} ${n}</h4><div class="rpl${String(v || '').length > 650 ? ' sm' : ''}">${e(v || '')}</div></div>`;
+      return `<div class="rp s${g}"${pv ? '' : ' id="rc"'}>${rpDeco(g)}<div class="rpin"><div class="rphd"><img src="${IMG.logo}" alt=""><div><small>${e(c.kelasAgama || '')} • ${e(c.org || '')}</small><h1>RANCANGAN PENGAJARAN HARIAN</h1></div>${rpHd(g)}</div>
+        <div class="rpi"><div><b>Guru:</b> ${e(x.guru || '')}</div><div><b>Kelas:</b> ${x.kelasNama ? 'Darjah ' + e(x.kelasNama) : ''}</div><div><b>Hari/Tarikh:</b> ${e(hr)}</div><div><b>Masa:</b> ${e(x.masa || '')}</div><div class="fw"><b>Subjek:</b> ${e(x.subjek || '')}</div><div class="fw"><b>Tajuk:</b> ${e(x.tajuk || '')}</div></div>
+        ${S('Objektif Pembelajaran', '🎯', x.objektif, 1, 1.15)}${S('Aktiviti Pengajaran &amp; Pembelajaran', '📖', x.aktiviti, 2, 2.7)}${S('Bahan Bantu Mengajar', '🧰', x.bbm, 3, .8)}${S('Penilaian', '✅', x.penilaian, 4, 1)}${S('Refleksi', '💭', x.refleksi, 5, 1.2)}
+        <div class="rpf"><div><i></i>Tandatangan Guru</div><div><i></i>Disemak oleh (Guru Besar / Penyelia)</div></div></div></div>`;
+    };
+    const showRPH = (x, g) => {
+      info('', `<div class="noprint row"><select id="gy">${opt(GAYA.map((n, i) => [i + 1, 'Gaya ' + (i + 1) + ': ' + n]), g)}</select></div><div id="kp">${rphKertas(x, g)}</div><div class="bt noprint"><button class="p" onclick="print()">🖨 Cetak / Simpan PDF (A4)</button></div>`, 1);
+      $('#gy').onchange = e => { $('#kp').innerHTML = rphKertas(x, +e.target.value); };
+    };
+    V.rph = async () => {
+      const AD = T.u.peranan === 'Pentadbir', [bank, r, kf] = await Promise.all([D('rphbank.list'), D('rph.list'), D('kafa.list')]);
+      const mine = kf.filter(c => c.dj <= 5 && (AD || c.guruId === T.u.id)), sj = T.cfg.subjek;
+      const gx = x => ({ ...x, guru: x.guru || T.u.paparan || T.u.nama });
+      $('#main').innerHTML = `<div class="bar"><h2>RPH — Rancangan Pengajaran Harian</h2><span><button class="p" data-a="rpn">+ RPH Baharu</button> <button data-a="rpg">🎨 Galeri Kertas A4 (5 gaya)</button></span></div>
+        <p class="nt">Pilih kelas, subjek dan tajuk daripada <b>Bank RPH</b> — objektif, aktiviti, BBM dan penilaian diisi automatik (boleh disunting). Kemudian cetak pada kertas A4 mengikut 5 gaya. ${bank.length ? 'Bank RPH: <b>' + bank.length + '</b> tajuk.' : '<b>Bank RPH masih kosong</b>' + (AD ? ' — tambah atau import RPH siap di bawah.' : '. Anda masih boleh menaip tajuk sendiri; pentadbir akan memasukkan RPH siap.')}</p>
+        <div class="row"><input id="rq" placeholder="Cari tajuk / subjek..."><select id="rs">${opt([['', 'Semua subjek'], ...sj], '')}</select></div><div id="rt"></div>${AD ? '<div id="rbk"></div>' : ''}`;
+      let cur = r, bc = bank;
+      const draw = () => {
+        const q = norm($('#rq').value), s = $('#rs').value; cur = r.filter(x => (!s || x.subjek === s) && (!q || norm(x.tajuk + ' ' + x.subjek + ' ' + (x.guru || '')).includes(q)));
+        $('#rt').innerHTML = tbl([['tarikh', 'Tarikh'], ...(AD ? [['guru', 'Guru']] : []), ['kelasNama', 'Kelas'], ['subjek', 'Subjek'], ['tajuk', 'Tajuk'], ['masa', 'Masa']], cur, (x, i) => `<button class="p" data-a="rpp" data-i="${i}">🖨 Cetak</button><button data-a="rpe" data-i="${i}">Sunting</button><button class="d" data-a="rpd" data-i="${i}">Padam</button>`);
+        if (AD) bankDraw();
+      };
+      const bankDraw = () => { $('#rbk').innerHTML = `<div class="bar" style="margin-top:22px"><h3>📚 Bank RPH (${bc.length})</h3><span><button class="p" data-a="rba">+ Tambah tajuk</button> <button data-a="rbi">📥 Import (tampal dari Excel)</button></span></div>` + tbl([['darjah', 'Darjah', x => x.darjah ? esc(x.darjah) : 'Semua'], ['subjek', 'Subjek'], ['tajuk', 'Tajuk'], ['objektif', 'Objektif', x => esc(String(x.objektif || '').slice(0, 60))]], bc, (x, i) => `<button data-a="rbe" data-i="${i}">Sunting</button><button class="d" data-a="rbd" data-i="${i}">Padam</button>`); };
+      $('#rq').oninput = draw; $('#rs').onchange = draw;
+      const bukaRPH = (x = {}) => {
+        if (!mine.length) return toast('Tiada kelas KAFA Darjah 1-5 untuk anda. Pentadbir menetapkan guru kelas di tab Kelas KAFA.', 1);
+        let bl = [];
+        form(x.id ? 'Sunting RPH' : 'RPH Baharu', [
+          { k: 'tarikh', l: 'Tarikh mengajar', t: 'date', v: x.tarikh || td(), r: 1 },
+          { k: 'kelasKafa', l: 'Kelas KAFA', t: 'select', o: mine.map(c => [c.id, kfl(c)]), v: x.kelasKafa },
+          { k: 'subjek', l: 'Subjek', t: 'select', o: sj, v: x.subjek },
+          { k: 'bank', l: 'Pilih tajuk daripada Bank RPH (isi automatik)', t: 'select', o: [['', '—']], v: '' },
+          { k: 'tajuk', l: 'Tajuk pengajaran', v: x.tajuk, r: 1 },
+          { k: 'masa', l: 'Masa / waktu', v: x.masa },
+          { k: 'objektif', l: 'Objektif pembelajaran', t: 'textarea', v: x.objektif },
+          { k: 'aktiviti', l: 'Aktiviti pengajaran & pembelajaran', t: 'textarea', v: x.aktiviti },
+          { k: 'bbm', l: 'Bahan bantu mengajar', t: 'textarea', v: x.bbm },
+          { k: 'penilaian', l: 'Penilaian', t: 'textarea', v: x.penilaian },
+          { k: 'refleksi', l: 'Refleksi (boleh diisi kemudian)', t: 'textarea', v: x.refleksi },
+          { k: 'gaya', l: 'Gaya kertas A4', t: 'select', o: GAYA.map((n, i) => [i + 1, 'Gaya ' + (i + 1) + ': ' + n]), v: x.gaya || 1 }
+        ], async o => { await call('rph.save', { ...o, id: x.id }); toast('RPH disimpan'); V.rph(); return true; });
+        const f = $('#f').elements;
+        const fill = () => { const c = mine.find(a => a.id === f.kelasKafa.value) || {}; bl = bank.filter(b => (!b.darjah || +b.darjah === +c.dj) && b.subjek === f.subjek.value); f.bank.innerHTML = opt([['', bl.length ? '— pilih tajuk (' + bl.length + ') —' : '— tiada tajuk dalam bank; taip sendiri —'], ...bl.map(b => [b.id, b.tajuk])], ''); };
+        f.kelasKafa.onchange = fill; f.subjek.onchange = fill; fill();
+        f.bank.onchange = () => { const b = bl.find(a => a.id === f.bank.value); if (!b) return; f.tajuk.value = b.tajuk; ['objektif', 'aktiviti', 'bbm', 'penilaian'].forEach(k => { f[k].value = b[k] || ''; }); };
+      };
+      ACT.rpn = () => bukaRPH(); ACT.rpe = d => bukaRPH(cur[d.i]);
+      ACT.rpp = d => showRPH(gx(cur[d.i]), +cur[d.i].gaya || 1);
+      ACT.rpd = d => { if (!confirm('Padam RPH ini?')) return; go(async () => { await call('rph.del', { id: cur[d.i].id }); toast('RPH dipadam'); V.rph(); }); };
+      ACT.rpg = () => info('Galeri Kertas RPH A4 — pilih gaya kegemaran', `<div class="gal">${GAYA.map((n, i) => `<div><div class="gv">${rphKertas({ guru: T.u.peranan === 'Guru' ? (T.u.paparan || T.u.nama) : '' }, i + 1, 1)}</div><b>${i + 1}. ${n}</b><button class="p" data-a="rpk" data-g="${i + 1}">🖨 Cetak kertas kosong</button></div>`).join('')}</div>`, 1);
+      ACT.rpk = d => showRPH({ guru: T.u.peranan === 'Guru' ? (T.u.paparan || T.u.nama) : '' }, +d.g);
+      if (AD) {
+        const bankForm = (x = {}) => form(x.id ? 'Sunting Tajuk Bank RPH' : 'Tambah Tajuk Bank RPH', [
+          { k: 'darjah', l: 'Darjah', t: 'select', o: [['', 'Semua darjah'], ...[1, 2, 3, 4, 5].map(n => [n, 'Darjah ' + n])], v: x.darjah },
+          { k: 'subjek', l: 'Subjek', t: 'select', o: sj, v: x.subjek }, { k: 'tajuk', l: 'Tajuk', v: x.tajuk, r: 1 },
+          { k: 'objektif', l: 'Objektif', t: 'textarea', v: x.objektif }, { k: 'aktiviti', l: 'Aktiviti', t: 'textarea', v: x.aktiviti },
+          { k: 'bbm', l: 'Bahan bantu mengajar', v: x.bbm }, { k: 'penilaian', l: 'Penilaian', v: x.penilaian }
+        ], async o => { await call('rphbank.save', { ...o, id: x.id }); toast('Bank RPH dikemas kini'); V.rph(); return true; });
+        ACT.rba = () => bankForm(); ACT.rbe = d => bankForm(bc[d.i]);
+        ACT.rbd = d => { if (!confirm('Padam tajuk ini daripada bank?')) return; go(async () => { await call('rphbank.del', { id: bc[d.i].id }); toast('Dipadam'); V.rph(); }); };
+        ACT.rbi = () => form('Import RPH ke Bank', [
+          { t: 'note', l: 'Salin baris daripada Excel dan tampal di bawah. <b>Satu tajuk setiap baris</b>, lajur mengikut turutan:<br><b>Darjah | Subjek | Tajuk | Objektif | Aktiviti | BBM | Penilaian</b><br>(dipisah TAB — automatik jika disalin dari Excel — atau tanda |). Darjah boleh kosong = semua darjah. Subjek mesti sama dengan: ' + esc(sj.join(', ')) + '.' },
+          { k: 'teks', l: 'Data RPH', t: 'textarea' }
+        ], async o => {
+          const x = await call('rphbank.import', { teks: o.teks }); toast(x.ok + ' tajuk diimport' + (x.ralat.length ? ', ' + x.ralat.length + ' ralat' : ''), x.ok ? 0 : 1); V.rph();
+          if (x.ralat.length) setTimeout(() => info('Ralat import', '<ul>' + x.ralat.map(m => '<li>' + esc(m) + '</li>').join('') + '</ul>'), 300);
+          return true;
+        });
+      }
+      draw();
     };
     /* ===== Cuti guru: CRK (sebab wajib) dan MC (sebab pilihan) ===== */
     V.cuti = async () => {
