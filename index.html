@@ -1167,40 +1167,50 @@ document.querySelectorAll('img.lgimg:not([src])').forEach(i => { i.src = IMG.log
       ld();
     };
     V.alw = async () => {
-      const AD = T.u.peranan === 'Pentadbir';
-      const [r, us] = await Promise.all([D('alw.list'), AD ? D('users.list') : []]);
-      const gr = us.filter(x => x.peranan === 'Guru').map(x => [x.id, x.nama]), KD = ['Bulanan tetap', 'Setiap sesi', 'Setiap jam', 'Setiap kelas', 'Lain-lain'];
-      const f = (x = {}) => [
-        { k: 'guruId', l: 'Guru', t: 'select', o: gr, v: x.guruId },
-        { k: 'bulan', l: 'Bulan', t: 'select', o: M.map((m, i) => [i + 1, m]), v: x.bulan || MN },
-        { k: 'tahun', l: 'Tahun', t: 'number', v: x.tahun || Y },
-        { k: 'kaedah', l: 'Kaedah', t: 'select', o: KD, v: x.kaedah },
-        { k: 'kadar', l: 'Kadar (RM)', t: 'number', v: x.kadar, r: 1 },
-        { k: 'kuantiti', l: 'Kuantiti', t: 'number', v: x.kuantiti, r: 1 }
-      ];
-      const sv = id => async o => { await call('alw.save', { ...o, id }); V.alw(); return true; };
-      ACT.aa = () => form('Tambah Elaun', f(), sv(''));
-      ACT.ae = d => form('Sunting Elaun', f(r[d.i]), sv(r[d.i].id));
+      const AD = T.u.peranan === 'Pentadbir', bl = T.abl || MN, th = T.ath || Y;
+      const [k, r] = await Promise.all([D('alw.get', { bulan: bl, tahun: th }), D('alw.list')]);
+      const tempoh = M[bl - 1] + ' ' + th, PL = p => p === 'UPKK' ? 'Tusyen (UPKK)' : p;
+      const WK = { 'Boleh Dituntut': 'ok', 'Telah Dituntut': 'ok', 'Tiada Elaun': 'no', 'Dituntut Guru Lain': 'wa', 'Kadar Belum Ditetapkan': 'wa' };
+      const kira = g => {
+        const l = g.baris, layak = l.filter(x => x.layak);
+        return { murid: l.length, bayar: l.filter(x => x.bayaran === 'Sudah Bayar').length, belum: l.filter(x => x.bayaran !== 'Sudah Bayar').length,
+          tuntut: l.filter(x => x.keadaan === 'Telah Dituntut').reduce((s, x) => s + x.elaun, 0), n: layak.length, boleh: layak.reduce((s, x) => s + x.elaun, 0) };
+      };
+      const senarai = g => tbl([['pelajar', 'Pelajar', x => esc(x.pelajar) + (x.noPel ? ' <small>' + esc(x.noPel) + '</small>' : '')], ['kelas', 'Kelas', x => esc(x.kelas) + ' <small>' + esc(PL(x.program)) + '</small>'], ['bayaran', 'Bayaran Yuran', x => chip(x.bayaran)], ['keadaan', 'Status Elaun', x => `<span class="c ${WK[x.keadaan] || ''}">${esc(x.keadaan)}</span>`], ['elaun', 'Elaun', x => RM(x.elaun)]], g.baris);
+      const lain = g => g.lain.length ? `<p class="nt">🔔 Ada elaun belum dituntut bagi bulan lain: ${g.lain.map(x => `<button data-a="apl" data-b="${x.bulan}" data-t="${x.tahun}">${M[x.bulan - 1]} ${x.tahun}: ${x.bil} pelajar, ${RM(x.jumlah)}</button>`).join(' ')}</p>` : '';
+      const tuntut = gid => go(async () => { await call('alw.claim', { guruId: gid, bulan: bl, tahun: th }); toast('Tuntutan dihantar untuk kelulusan'); V.alw(); });
+      ACT.apl = d => { T.abl = +d.b; T.ath = +d.t; go(V.alw); };
+      ACT.ac = d => tuntut(d.g);
+      ACT.ab = d => { const g = k.guru[d.i]; info(esc(g.nama) + ' — ' + tempoh, senarai(g) + lain(g).replace(/<button[^>]*>/g, '<b>').replace(/<\/button>/g, '</b>;'), 1); };
+      ACT.ar = d => { const c = k.kelas[d.i]; form('Kadar Elaun — ' + esc(c.nama), [{ t: 'note', l: 'Jumlah yang guru terima bagi <b>setiap pelajar yang sudah membayar</b> yuran bulanan (' + RM(c.yuran) + '). Tuntutan yang sudah dihantar tidak berubah.' }, { k: 'kadar', l: 'Elaun setiap pelajar berbayar (RM)', t: 'number', v: c.kadar || '', r: 1 }], async o => { await call('alw.rate', { kelasId: c.id, kadar: o.kadar }); V.alw(); return true; }); };
+      ACT.ax = d => { const x = r[d.i]; info('Butiran Tuntutan — ' + esc(x.guru) + ' (' + M[x.bulan - 1] + ' ' + x.tahun + ')', tbl([['pelajar', 'Pelajar', y => esc(y.pelajar) + (y.noPel ? ' <small>' + esc(y.noPel) + '</small>' : '')], ['kelas', 'Kelas'], ['program', 'Program', y => esc(PL(y.program))], ['elaun', 'Elaun', y => RM(y.elaun)]], x.butiran) + `<p><b>Jumlah: ${RM(x.jumlah)}</b></p>`, 1); };
       ACT.as = d => go(async () => { await call('alw.status', { id: r[d.i].id, status: d.s }); V.alw(); });
       ACT.ad = d => form('Pembayaran Elaun', [{ k: 'rujukan', l: 'No. rujukan', r: 1 }], async o => {
         await call('alw.status', { id: r[d.i].id, status: 'Sudah Dibayar', rujukan: o.rujukan });
         V.alw();
         return true;
       });
-      ACT.ac = () => form('Tuntutan Elaun', [
-        { k: 'bulan', l: 'Bulan', t: 'select', o: M.map((m, i) => [i + 1, m]), v: MN },
-        { k: 'tahun', l: 'Tahun', t: 'number', v: Y },
-        { k: 'kaedah', l: 'Kaedah', t: 'select', o: KD },
-        { k: 'kuantiti', l: 'Kuantiti sesi/jam', t: 'number', r: 1 }
-      ], async o => {
-        await call('alw.claim', o);
-        V.alw();
-        return true;
-      });
-      const ed = x => ['Draf', 'Menunggu Kelulusan', 'Ditolak'].includes(x.status);
+      const kadar = tbl([['nama', 'Kelas'], ['program', 'Program', x => esc(PL(x.program))], ...(AD ? [['guru', 'Guru']] : []), ['yuran', 'Yuran', x => RM(x.yuran)], ['kadar', 'Elaun / Pelajar Berbayar', x => x.kadar > 0 ? RM(x.kadar) : '<span class="c wa">Belum ditetapkan</span>']], k.kelas, AD ? (x, i) => `<button data-a="ar" data-i="${i}">Tetapkan kadar</button>` : null);
+      let atas;
+      if (AD) {
+        atas = `<h3>1. Kadar elaun mengikut kelas</h3>${kadar}<h3>2. Kiraan elaun — ${tempoh}</h3>` +
+          tbl([['nama', 'Guru'], ['murid', 'Pelajar', g => kira(g).murid], ['bayar', 'Sudah Bayar', g => kira(g).bayar], ['belum', 'Belum Bayar', g => kira(g).belum], ['tuntut', 'Telah Dituntut', g => RM(kira(g).tuntut)], ['boleh', 'Boleh Dituntut', g => '<b>' + RM(kira(g).boleh) + '</b>' + (g.lain.length ? ' <small>🔔 ada bulan lain</small>' : '')]], k.guru,
+            (g, i) => `<button data-a="ab" data-i="${i}">Butiran</button>` + (kira(g).n ? `<button class="p" data-a="ac" data-g="${esc(g.id)}">Jana tuntutan</button>` : ''));
+      } else {
+        const g = k.guru[0], s = kira(g);
+        atas = `<div class="card"><p>${tempoh}: <b>${s.murid}</b> pelajar • <b>${s.bayar}</b> sudah bayar • <b>${s.belum}</b> belum bayar</p><p>Telah dituntut: <b>${RM(s.tuntut)}</b></p><p>Boleh dituntut sekarang: <b>${RM(s.boleh)}</b> (${s.n} pelajar)</p>${s.n ? `<button class="p" data-a="ac" data-g="${esc(g.id)}">Tuntut ${RM(s.boleh)}</button>` : ''}</div>${lain(g)}<h3>Pelajar seliaan saya</h3>${senarai(g)}<h3>Kadar elaun kelas saya</h3>${kadar}`;
+      }
       $('#main').innerHTML = `
-        <div class="bar"><h2>Elaun Guru</h2><button class="p" data-a="${AD ? 'aa' : 'ac'}">${AD ? '+ Tambah' : '+ Tuntutan'}</button></div>` +
-        tbl([['guru', 'Guru'], ['bulan', 'Tempoh', x => M[x.bulan - 1] + ' ' + x.tahun], ['kaedah', 'Kaedah'], ['kadar', 'Kadar', x => RM(x.kadar)], ['kuantiti', 'Kuantiti'], ['jumlah', 'Jumlah', x => RM(x.jumlah)], ['status', 'Status', x => chip(x.status)], ['tarikhBayar', 'Dibayar'], ['rujukan', 'Rujukan']], r, AD ? (x, i) => (ed(x) ? `<button data-a="ae" data-i="${i}">Sunting</button><button class="p" data-a="as" data-i="${i}" data-s="Diluluskan">Lulus</button><button class="d" data-a="as" data-i="${i}" data-s="Ditolak">Tolak</button>` : '') + (x.status === 'Diluluskan' ? `<button class="p" data-a="ad" data-i="${i}">Dibayar</button>` : ''): null);
+        <div class="bar"><h2>Elaun Guru</h2></div>
+        <p class="nt">Elaun dikira hanya daripada pelajar kelas <b>Mengaji</b> dan <b>Tusyen UPKK</b> di bawah seliaan guru yang <b>sudah membayar</b> yuran (bayaran disahkan penuh). Pelajar yang belum membayar tidak memberi sebarang elaun. Yuran tahunan dan buku aktiviti tidak dikira.</p>
+        <div class="row"><select id="abl">${mOpt(bl)}</select><input id="ath" type="number" value="${th}" min="2020"></div>` + atas +
+        `<h3>${AD ? '3. ' : ''}Rekod tuntutan</h3>` +
+        tbl([['guru', 'Guru'], ['bulan', 'Tempoh', x => M[x.bulan - 1] + ' ' + x.tahun], ['kuantiti', 'Bil. Pelajar', x => x.butiran.length ? x.butiran.length : esc(x.kaedah) + ' × ' + esc(x.kuantiti)], ['jumlah', 'Jumlah', x => RM(x.jumlah)], ['status', 'Status', x => chip(x.status)], ['tarikhBayar', 'Dibayar'], ['rujukan', 'Rujukan']], r, (x, i) =>
+          (x.butiran.length ? `<button data-a="ax" data-i="${i}">Butiran</button>` : '') +
+          (AD && ['Draf', 'Menunggu Kelulusan'].includes(x.status) ? (x.butiran.length ? `<button class="p" data-a="as" data-i="${i}" data-s="Diluluskan">Lulus</button>` : '') + `<button class="d" data-a="as" data-i="${i}" data-s="Ditolak">Tolak</button>` : '') +
+          (AD && x.status === 'Diluluskan' ? `<button class="p" data-a="ad" data-i="${i}">Dibayar</button>` : ''));
+      $('#abl').onchange = e => { T.abl = +e.target.value; go(V.alw); };
+      $('#ath').onchange = e => { T.ath = +e.target.value || Y; go(V.alw); };
     };
     V.ann = async () => {
       const r = await D('ann.list');
