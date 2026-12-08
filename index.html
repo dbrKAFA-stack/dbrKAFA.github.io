@@ -33,37 +33,6 @@
     /* ==========================================
        2. KOMPONEN UTAMA (Header, Navigasi, Main)
        ========================================== */
-    header {
-      background: linear-gradient(135deg, var(--g), var(--g2));
-      color: #fff;
-      padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      border-bottom: 3px solid var(--gd);
-    }
-    header b { font-size: 16px; }
-    header small { display: block; opacity: .85; }
-    header button { background: #ffffff22; color: #fff; border: 1px solid #fff6; margin-left: 4px; }
-    nav {
-      display: flex;
-      overflow-x: auto;
-      background: #fff;
-      box-shadow: 0 1px 4px #0002;
-      position: sticky;
-      top: 0;
-      z-index: 5;
-    }
-    nav a {
-      padding: 12px 14px;
-      white-space: nowrap;
-      cursor: pointer;
-      color: #456;
-      border-bottom: 3px solid transparent;
-    }
-    nav a.on { color: var(--g); border-color: var(--gd); font-weight: 600; }
-    main { max-width: 1000px; margin: auto; padding: 14px; background: rgba(255, 255, 255, 0.95); border-radius: 12px; margin-top: 14px; margin-bottom: 14px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
     h2 { margin: 6px 0 10px; color: var(--g2); }
     h3 { color: var(--g2); }
     /* ==========================================
@@ -169,9 +138,6 @@
     .lc h2{margin:0 0 4px;color:var(--g)}.lc .sub{color:#567;font-size:13px;margin:0 0 10px}
     @media(max-width:800px){#lg{grid-template-columns:1fr;gap:14px;padding:16px}.brand{text-align:center}.brand ul{display:none}.brand h1{font-size:26px;margin-top:8px}.brand p{margin:auto}}
     .lgimg{background:#fff;border-radius:22%;padding:2px;box-sizing:border-box;object-fit:contain;display:inline-block;vertical-align:middle;flex:none}
-    header{background:rgba(6,43,26,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-    header>div:first-child{display:flex;align-items:center;gap:10px}
-    nav{background:rgba(255,255,255,.96)}
     /* ===== Kelancaran: peralihan, rangka (skeleton), tindak balas sentuhan ===== */
     main>*{animation:fi .22s ease both}@keyframes fi{from{opacity:0;transform:translateY(6px)}}
     .sk{height:64px;border-radius:12px;margin:10px 0;background:linear-gradient(90deg,#e6ede6 25%,#f7fbf7 50%,#e6ede6 75%);background-size:200% 100%;animation:sh 1.1s infinite}@keyframes sh{to{background-position:-200% 0}}
@@ -307,18 +273,107 @@
     .thn{position:absolute;display:flex;align-items:center;justify-content:center;gap:1.2cqw;font:700 3cqw/1 Arial,'Noto Naskh Arabic',sans-serif;color:#0d584a;white-space:nowrap}
     @media print{dialog .pg{width:210mm;max-width:none;height:296.5mm;aspect-ratio:auto;margin:0;box-shadow:none;break-inside:avoid}dialog .pg+.pg{break-before:page}}
     /* ===== Kotak putih pada setiap tab menu; tab dipilih menonjol (Admin, Guru, Ibu Bapa) ===== */
-    nav{gap:10px;padding:10px 10px 14px;background:linear-gradient(180deg,#0b3a26,#062b1a);border-bottom:2px solid #c9a227}
-    nav a{position:relative;flex:0 0 auto;padding:10px 16px;border:2px solid #fff;border-radius:14px;font-weight:600;color:#0b4a2c;
-      background:linear-gradient(180deg,#fff,#f3f7f4);box-shadow:0 4px 10px #0006;
-      transition:transform .18s,box-shadow .2s,background .2s,color .2s}
-    nav a:hover{transform:translateY(-1px);box-shadow:0 6px 14px #0007}
-    nav a:active{transform:scale(.95)}
-    nav a.on{color:#fff;font-weight:700;border-color:#f1cf5b;transform:translateY(-2px);
-      background:linear-gradient(135deg,#17b877,#0b6b3a);
-      box-shadow:inset 0 1px 0 #ffffff55,0 0 0 2px #f1cf5b55,0 6px 16px #17b87788}
-    nav a.on::after{content:"";position:absolute;left:50%;bottom:-9px;width:22px;height:4px;margin-left:-11px;border-radius:4px;background:#f1cf5b}
-    header{background:#062b1a!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
     @media (max-width:800px){.lc{backdrop-filter:none;-webkit-backdrop-filter:none}.tw path,.fl1,.fl2,.fl3{animation:none}}
+
+    /* ==========================================
+       6. SHELL BARU: sidebar, bar atas, pengaki (footer)
+       ========================================== */
+    :root { --sbw: 264px; --line: #dbe3dc; --sf: #eef1ed; --mut: #5b6d61; }
+    body.dlm { background: var(--sf); }
+    body.dlm #bg { display: none; }
+    #app { min-height: 100vh; }
+    #sb { position: fixed; inset: 0 auto 0 0; width: var(--sbw); background: #0a2e1d; color: #d9e8de; display: flex; flex-direction: column; z-index: 30; }
+    .sbh { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid #ffffff1f; }
+    .sbh b { font-size: 14px; line-height: 1.3; color: #fff; }
+    #sb nav { flex: 1; overflow-y: auto; padding: 10px 8px; display: flex; flex-direction: column; gap: 2px; }
+    #sb a, #sb .gb { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border: 0; border-radius: 6px; background: none; color: #d9e8de; font: inherit; font-size: 14px; text-align: left; text-decoration: none; cursor: pointer; transition: background .12s; }
+    #sb a:hover, #sb .gb:hover { background: #ffffff14; }
+    #sb .si { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    #sb .gb span { flex: 1; }
+    #sb .cv { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .7; transition: transform .15s; }
+    #sb .gb[aria-expanded=true] .cv { transform: rotate(180deg); }
+    #sb .ng.has-on > .gb { color: #fff; font-weight: 600; }
+    #sb .gl { margin: 2px 0 6px 17px; padding-left: 8px; border-left: 1px solid #ffffff2e; }
+    #sb .gl a { padding: 7px 10px; font-size: 13.5px; color: #c3d6ca; }
+    #sb a.on { background: #ffffff1f; color: #fff; font-weight: 600; box-shadow: inset 3px 0 0 var(--gd); }
+    .sbf { padding: 8px; border-top: 1px solid #ffffff1f; display: flex; flex-direction: column; gap: 2px; }
+    #ct { margin-left: var(--sbw); min-height: 100vh; display: flex; flex-direction: column; }
+    #ct > header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 24px; background: #fff; border-bottom: 1px solid var(--line); }
+    #pgt { flex: 1; min-width: 0; font-size: 16px; font-weight: 600; color: var(--g2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #pgt small { font-weight: 400; color: var(--mut); font-size: 14px; }
+    #un { font-size: 13px; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 40%; }
+    #mb { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; }
+    #mb svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+    #sbo { display: none; position: fixed; inset: 0; background: #0008; z-index: 25; }
+    main { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 20px 24px; }
+    #ft, .lgft { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; font-size: 13px; color: var(--mut); }
+    #ft { padding: 14px 24px; background: #fff; border-top: 1px solid var(--line); }
+    .fln { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+    .lk { padding: 2px 0; border: 0; background: none; color: var(--g); font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+    .fm { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+    .lgft { grid-column: 1 / -1; color: #c9dccf; padding-top: 8px; border-top: 1px solid #ffffff2e; }
+    .lgft .lk { color: #e9f3ec; }
+    details.fq { border-bottom: 1px solid var(--line); padding: 8px 0; }
+    details.fq summary { cursor: pointer; font-weight: 600; }
+    details.fq p { margin: 6px 0 2px; color: #3d4d43; }
+    a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #0b6b3a; outline-offset: 2px; }
+    #sb a:focus-visible, #sb button:focus-visible { outline-color: #f1cf5b; outline-offset: -2px; }
+    @media (max-width: 960px) {
+      #ct { margin-left: 0; }
+      #mb { display: inline-flex; }
+      #sb { transform: translateX(-100%); visibility: hidden; transition: transform .2s ease, visibility 0s linear .2s; }
+      body.sbo #sb { transform: none; visibility: visible; transition: transform .2s ease; }
+      body.sbo #sbo { display: block; }
+      body.sbo { overflow: hidden; }
+      #ct > header { padding: 0 12px; }
+      main { padding: 14px; }
+      #ft { padding: 14px; }
+    }
+    @media (max-width: 560px) { #un { display: none; } }
+    @media (prefers-reduced-motion: reduce) { #sb, #sb * { transition: none !important; } }
+
+    /* ==========================================
+       7. GAYA antislop-ui (hidupkan/matikan: tambah ?gaya=asal pada URL untuk bandingkan)
+       Prinsip: permukaan rata, satu aksen (emas), tiada glow, gradien hiasan, kaca (blur)
+       atau ilustrasi hiasan; jejari sudut seragam.
+       ========================================== */
+    body.as .dA { background: #0b2a1d; border: 1px solid #1d4a35; box-shadow: none; border-radius: 10px; }
+    body.as .clk, body.as .dt b { text-shadow: none; }
+    body.as .clk, body.as .dh small, body.as .dc h4 { color: #e3c25a; }
+    body.as .dt { background: #ffffff0f; border-color: #ffffff24; }
+    body.as .dc { border-radius: 10px; }
+    body.as .kb i { background: #c9a227; }
+    body.as .qa button { background: #ffffff14; color: #f0f6f2; border-color: #ffffff3d; }
+    body.as .hero2 { display: none; }
+
+    /* ===== Hero dashboard Guru & Ibu Bapa: tema teknologi (grid halus, litar, jam langsung) ===== */
+    .hclk, .hch { display: none; }
+    body.as .dG .gh, body.as .dI .ih { position: relative; overflow: hidden; min-height: 176px; padding: 24px 28px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-radius: 12px; border: 1px solid #1f5238; box-shadow: inset 0 2px 0 var(--gd);
+      background: linear-gradient(90deg, #ffffff0a 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(#ffffff0a 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(115deg, #06150e 0%, #0a2e1d 62%, #0d3b26 100%); }
+    body.as .dG .gh::before, body.as .dI .ih::before { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: min(60%, 520px); pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='200' viewBox='0 0 420 200' fill='none' stroke='%23c9a227' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M0 150h110l30-40h90l24 24h100' opacity='.5'/%3E%3Cpath d='M60 200v-34l36-36h72' opacity='.35'/%3E%3Cpath d='M200 0v52l28 28h120' opacity='.4'/%3E%3Cpath d='M300 200v-52l30-30h90' opacity='.3'/%3E%3Cg fill='%230a2e1d'%3E%3Ccircle cx='140' cy='110' r='4'/%3E%3Ccircle cx='254' cy='134' r='4'/%3E%3Ccircle cx='168' cy='130' r='4'/%3E%3Ccircle cx='228' cy='80' r='4'/%3E%3Ccircle cx='330' cy='118' r='4'/%3E%3C/g%3E%3Crect x='344' y='28' width='40' height='26' rx='3' opacity='.45'/%3E%3Cpath d='M352 28v-8M364 28v-8M376 28v-8M352 54v8M364 54v8M376 54v8' opacity='.45'/%3E%3C/svg%3E") right center / auto 100% no-repeat; -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); }
+    body.as .dG .gh::after, body.as .dI .ih::after { content: ""; position: absolute; left: 0; bottom: 0; width: 140px; height: 2px; background: linear-gradient(90deg, transparent, #e3c25a, transparent); animation: hscan 5s linear infinite; }
+    @keyframes hscan { from { transform: translateX(-140px); } to { transform: translateX(100vw); } }
+    body.as .ghx, body.as .dI .ihx { position: relative; z-index: 1; max-width: 66%; }
+    body.as .ghx small, body.as .dI .ihx small { font: 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .14em; color: #e3c25a; }
+    body.as .ghx small::before, body.as .dI .ihx small::before { content: "// "; opacity: .6; }
+    body.as .ghx h2, body.as .dI .ih h2 { font-size: clamp(22px, 3vw, 30px); letter-spacing: -.01em; color: #fff; margin: 8px 0 4px; }
+    body.as .ghx p, body.as .dI .ihx p { color: #bcd6c5; margin: 2px 0; font-size: 13px; }
+    body.as .hch { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    body.as .hch span { padding: 3px 8px; border: 1px solid #ffffff33; border-radius: 4px; font: 11px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .08em; color: #d4e6da; }
+    body.as .hclk { display: block; position: relative; z-index: 1; text-align: right; padding: 10px 14px; border: 1px solid #ffffff24; border-radius: 8px; background: #06150ee6; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    body.as .hclk b { display: block; font-size: 30px; letter-spacing: .04em; color: #fff; font-weight: 700; }
+    body.as .hclk small { display: block; margin-top: 4px; font-size: 12px; letter-spacing: 0; opacity: 1; color: #bcd6c5; }
+    @media (max-width: 700px) { body.as .hclk { display: none; } body.as .ghx, body.as .dI .ihx { max-width: 100%; } body.as .dG .gh::after, body.as .dI .ih::after { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { body.as .dG .gh::after, body.as .dI .ih::after { animation: none; } }
+    body.as .gc { border-radius: 10px; box-shadow: none; border: 1px solid var(--line); border-top: 3px solid #0b6b3a; }
+    body.as .ic { border-radius: 10px; box-shadow: none; border: 1px solid var(--line); }
+    body.as .ib { border-radius: 10px; box-shadow: none; border: 1px solid var(--line); border-left: 4px solid var(--gd); }
+    body.as .tile { box-shadow: none; border: 1px solid var(--line); border-left: 4px solid var(--gd); }
+    body.as .gs > div { box-shadow: none; border: 1px solid var(--line); border-left: 4px solid var(--gd); border-radius: 10px; }
+    body.as .card, body.as .tw { box-shadow: none; border: 1px solid var(--line); }
+    body.as .gchips span, body.as .c { border-radius: 6px; }
+    body.as .lc { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: 0 8px 24px #0005; border-radius: 12px; }
+    body.as #bg .sc { display: none; }
   </style>
   <link rel="preconnect" href="https://script.google.com">
   <link rel="preconnect" href="https://script.googleusercontent.com">
@@ -365,20 +420,43 @@
         </form>
       </div>
     </section>
+    <div class="lgft">
+      <div class="fln">
+        <button type="button" class="lk" data-a="privasi">Data Privasi</button>
+        <button type="button" class="lk" data-a="terma">Terma &amp; Syarat</button>
+        <button type="button" class="lk" data-a="faq">Soalan Lazim (FAQ)</button>
+      </div>
+      <div class="fm"><span class="ver"></span><span class="cr"></span></div>
+    </div>
   </div>
   <div id="app" hidden>
-    <header>
-      <div>
-        <img class="lgimg" width="34" height="34" alt="Logo SK Dato' Bandar Rasah"><span><b id="org"></b>
-        <small id="un"></small></span>
+    <aside id="sb" aria-label="Menu utama">
+      <div class="sbh">
+        <img class="lgimg" width="36" height="36" alt="Logo SK Dato' Bandar Rasah"><b id="org"></b>
       </div>
-      <div>
-        <button id="pw">Kata laluan</button>
-        <button id="lo">Keluar</button>
+      <nav aria-label="Navigasi sistem"></nav>
+      <div class="sbf">
+        <button type="button" class="gb" id="pw"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span>Kata laluan</span></button>
+        <button type="button" class="gb" id="lo"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5"/><path d="M16 8l4 4-4 4M20 12H9"/></svg><span>Keluar</span></button>
       </div>
-    </header>
-    <nav></nav>
-    <main id="main"></main>
+    </aside>
+    <div id="sbo"></div>
+    <div id="ct">
+      <header>
+        <button type="button" id="mb" aria-label="Buka menu" aria-expanded="false" aria-controls="sb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <div id="pgt"></div>
+        <span id="un"></span>
+      </header>
+      <main id="main"></main>
+      <footer id="ft">
+        <div class="fln">
+          <button type="button" class="lk" data-a="privasi">Data Privasi</button>
+          <button type="button" class="lk" data-a="terma">Terma &amp; Syarat</button>
+          <button type="button" class="lk" data-a="faq">Soalan Lazim (FAQ)</button>
+        </div>
+        <div class="fm"><span class="ver"></span><span class="cr"></span></div>
+      </footer>
+    </div>
   </div>
   <!-- ==========================================
        JAMBATAN GITHUB PAGES -> GOOGLE APPS SCRIPT
@@ -435,7 +513,8 @@ const muatAset = () => asetP || (asetP = new Promise((ok, no) => {
   s.onerror = () => { asetP = null; s.remove(); no(new Error('Gambar cetakan gagal dimuat. Pastikan fail aset.js telah dimuat naik ke GitHub.')); };
   document.head.appendChild(s);
 }));
-document.querySelectorAll('img.lgimg:not([src])').forEach(i => { i.src = IMG.logo; }); // logo sekolah (login & header)
+document.querySelectorAll('img.lgimg:not([src])').forEach(i => { i.src = IMG.logo; }); // logo sekolah (login & sidebar)
+document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); // gaya antislop-ui (tambah ?gaya=asal untuk gaya lama)
 </script>
   <script>
     /* --- 1. Fungsi Pembantu & Pembolehubah Global --- */
@@ -769,33 +848,94 @@ document.querySelectorAll('img.lgimg:not([src])').forEach(i => { i.src = IMG.log
         })
         .signup(payload);
     }
-    const TABS = {
-      Pentadbir: [['dash', 'Utama'], ['kafa', 'Kelas KAFA'], ['stu', 'Pelajar'], ['cls', 'Mengaji & Tusyen'], ['att', 'Kehadiran'], ['prog', 'Kemajuan'], ['exam', 'Peperiksaan'], ['spbt', 'SPBT'], ['rph', 'RPH'], ['bil', 'Yuran'], ['aging', 'Tunggakan'], ['pay', 'Bayaran'], ['users', 'Pengguna'], ['cuti', 'Cuti Guru'], ['jdl', 'Jadual'], ['alw', 'Elaun'], ['ann', 'Pengumuman'], ['aud', 'Audit']],
-      Guru: [['dash', 'Utama'], ['kafa', 'Kelas Saya'], ['stu', 'Murid Saya'], ['emg', 'Kecemasan'], ['att', 'Kehadiran'], ['prog', 'Kemajuan'], ['exam', 'Peperiksaan'], ['spbt', 'SPBT'], ['rph', 'RPH'], ['jdl', 'Jadual'], ['cuti', 'Cuti'], ['bil', 'Yuran'], ['alw', 'Elaun']],
-      'Ibu Bapa': [['dash', 'Utama'], ['kid', 'Anak'], ['hadir', 'Kehadiran'], ['kep', 'Keputusan'], ['kmj', 'Perkembangan'], ['sej', 'Rekod Lepas'], ['spbt', 'Buku SPBT'], ['bil', 'Yuran']]
+    /* Maklumat sistem untuk pengaki (footer). Tukar mengikut keperluan. */
+    const SYS = { versi: '1.1.0', kemaskini: '8 Disember 2026', pemilik: '' }; // pemilik kosong = guna nama organisasi
+    let LBL = {};
+    const hakcipta = () => {
+      const o = SYS.pemilik || (T.cfg && T.cfg.org) || (T.pub && T.pub.org) || '';
+      document.querySelectorAll('.cr').forEach(e => { e.textContent = '\u00a9 ' + new Date().getFullYear() + (o ? ' ' + o : '') + '. Hak cipta terpelihara.'; });
+      document.querySelectorAll('.ver').forEach(e => { e.textContent = 'Versi ' + SYS.versi; });
+    };
+    hakcipta();
+    /* Menu utama + submenu. {v,l,i} = pautan terus; {g,i,c:[[paparan,label],...]} = kumpulan */
+    const MENU = {
+      Pentadbir: [
+        { v: 'dash', l: 'Utama', i: 'home' },
+        { g: 'Guru', i: 'guru', c: [['cuti', 'Cuti Guru'], ['rph', 'RPH'], ['jdl', 'Jadual'], ['alw', 'Elaun']] },
+        { g: 'Murid', i: 'murid', c: [['stu', 'Pelajar'], ['att', 'Kehadiran'], ['spbt', 'SPBT']] },
+        { g: 'Pentaksiran', i: 'nilai', c: [['prog', 'Kemajuan'], ['exam', 'Peperiksaan']] },
+        { g: 'Kewangan', i: 'wang', c: [['bil', 'Yuran'], ['aging', 'Tunggakan'], ['pay', 'Bayaran']] },
+        { g: 'Tetapan', i: 'set', c: [['kafa', 'Kelas KAFA'], ['cls', 'Mengaji & Tusyen'], ['users', 'Pengguna'], ['ann', 'Pengumuman'], ['aud', 'Audit']] }
+      ],
+      Guru: [
+        { v: 'dash', l: 'Utama', i: 'home' },
+        { g: 'Murid', i: 'murid', c: [['kafa', 'Kelas Saya'], ['stu', 'Murid Saya'], ['att', 'Kehadiran'], ['emg', 'Kecemasan'], ['spbt', 'SPBT']] },
+        { g: 'Pentaksiran', i: 'nilai', c: [['prog', 'Kemajuan'], ['exam', 'Peperiksaan']] },
+        { g: 'Urusan Saya', i: 'guru', c: [['rph', 'RPH'], ['jdl', 'Jadual'], ['cuti', 'Cuti'], ['alw', 'Elaun']] },
+        { v: 'bil', l: 'Kewangan', i: 'wang' }
+      ],
+      'Ibu Bapa': [
+        { v: 'dash', l: 'Utama', i: 'home' },
+        { g: 'Anak', i: 'murid', c: [['kid', 'Anak Saya'], ['hadir', 'Kehadiran'], ['sej', 'Rekod Lepas'], ['spbt', 'Buku SPBT']] },
+        { g: 'Pentaksiran', i: 'nilai', c: [['kep', 'Keputusan'], ['kmj', 'Perkembangan']] },
+        { v: 'bil', l: 'Kewangan', i: 'wang' }
+      ]
+    };
+    const IC = {
+      home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
+      guru: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2"/>',
+      murid: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c2.6 0 4.5 1.8 4.5 4.5"/>',
+      nilai: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 14l2 2 4-4"/>',
+      wang: '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1"/>',
+      set: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+      cv: '<path d="M6 9l6 6 6-6"/>'
+    };
+    const ico = k => `<svg class="si" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+    const buildNav = m => m.map((x, n) => x.c
+      ? `<div class="ng"><button type="button" class="gb" aria-expanded="false" aria-controls="gl${n}">${ico(x.i)}<span>${esc(x.g)}</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true">${IC.cv}</svg></button><div class="gl" id="gl${n}" hidden>${x.c.map(c => `<a href="#" data-v="${c[0]}">${esc(c[1])}</a>`).join('')}</div></div>`
+      : `<a href="#" data-v="${x.v}">${ico(x.i)}<span>${esc(x.l)}</span></a>`).join('');
+    const setG = (g, o) => { g.setAttribute('aria-expanded', o); g.nextElementSibling.hidden = !o; };
+    const bukaKumpulan = v => {
+      document.querySelectorAll('nav .ng').forEach(n => n.classList.remove('has-on'));
+      const ng = $(`nav a[data-v="${v}"]`)?.closest('.ng');
+      if (ng) { setG(ng.querySelector('.gb'), true); ng.classList.add('has-on'); }
+    };
+    const bukaSb = b => {
+      document.body.classList.toggle('sbo', b); $('#mb').setAttribute('aria-expanded', b);
+      if (b) ($('#sb nav a.on') || $('#sb nav .gb, #sb nav a'))?.focus();
     };
     const show = v => {
       T.v = v;
-      document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
+      document.querySelectorAll('nav a[data-v]').forEach(a => {
+        const on = a.dataset.v === v; a.classList.toggle('on', on);
+        if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      });
+      bukaKumpulan(v);
+      const lb = LBL[v];
+      if (lb) $('#pgt').innerHTML = (lb[0] ? '<small>' + esc(lb[0]) + ' / </small>' : '') + esc(lb[1]);
+      window.scrollTo(0, 0);
       $('#main').innerHTML = '<div class="sk"></div><div class="sk"></div><div class="sk"></div>';
       return go(V[v]);
     };
     const out = () => {
       try { if (T.t) google.script.run.logout(T.t); } catch (e) {}
-      T.t = T.u = T.v = null; clearTimeout(flushQ.p); document.body.classList.remove('dlm'); EP++; Object.keys(INF).forEach(k => delete INF[k]); Object.keys(C).forEach(k => delete C[k]);
+      T.t = T.u = T.v = null; clearTimeout(flushQ.p); document.body.classList.remove('dlm', 'sbo'); $('nav').innerHTML = ''; EP++; Object.keys(INF).forEach(k => delete INF[k]); Object.keys(C).forEach(k => delete C[k]);
       $('#app').hidden = true; $('#lg').hidden = false; $('#lp').value = ''; $('#li').value = '';
     };
     const gs = (f, ...a) => new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(no)[f](...a));
-    gs('pubCfg').then(c => T.pub = c).catch(() => {});
+    gs('pubCfg').then(c => { T.pub = c; hakcipta(); }).catch(() => {});
     const enter = r => {
       T.t = r.token; T.u = r.user; T.cfg = r.cfg;
       $('#lg').hidden = true; $('#app').hidden = false;
       $('#org').textContent = T.cfg.org;
       $('#un').textContent = (T.u.paparan || T.u.nama) + ' • ' + T.u.peranan;
-      const tb = TABS[T.u.peranan];
-      $('nav').innerHTML = tb.map(x => `<a data-v="${x[0]}">${x[1]}</a>`).join('');
+      const mn = MENU[T.u.peranan];
+      LBL = {};
+      mn.forEach(x => x.c ? x.c.forEach(c => { LBL[c[0]] = [x.g, c[1]]; }) : (LBL[x.v] = ['', x.l]));
+      $('nav').innerHTML = buildNav(mn);
+      hakcipta();
       document.body.classList.add('dlm');
-      const p = show(tb[0][0]); // paparan utama dahulu supaya cepat muncul; data tab lain diambil selepas itu
+      const p = show('dash'); // paparan utama dahulu supaya cepat muncul; data tab lain diambil selepas itu
       p.then(() => { prefetch(); setTimeout(() => muatAset().catch(() => {}), 2500); });
       return p;
     };
@@ -816,6 +956,36 @@ document.querySelectorAll('img.lgimg:not([src])').forEach(i => { i.src = IMG.log
       const c = T.cfg && T.cfg.org ? T.cfg : (T.pub || {}), o = esc(c.org || 'Pusat');
       info('Notis Privasi (PDPA 2010)', `<div style="font-size:13px;max-height:55vh;overflow:auto"><p><b>${o}</b> memproses data peribadi anda dan anak anda untuk mengurus kelas mengaji dan kelas tambahan UPKK.</p><p><b>Data dikumpul:</b> nama, e-mel, telefon ibu bapa/penjaga; nama dan tarikh lahir anak; kehadiran, perkembangan dan markah; rekod yuran serta bukti pembayaran.</p><p><b>Tujuan:</b> pengurusan kelas, pemantauan pembelajaran, bil dan resit, serta komunikasi (e-mel/WhatsApp) berkaitan.</p><p><b>Pendedahan:</b> hanya kepada guru dan pentadbir yang berkaitan. Data tidak dijual. Data disimpan menggunakan perkhidmatan Google yang pelayannya mungkin di luar Malaysia.</p><p><b>Simpanan:</b> ${esc(c.simpan || '')}.</p><p><b>Hak anda:</b> meminta akses, pembetulan atau pemadaman data dengan menghubungi ${esc(c.hubungi || 'pentadbir')}.</p><p>Dengan menandakan kotak persetujuan, anda mengesahkan anda ibu bapa/penjaga sah atau guru yang berhak memberi persetujuan ini.</p></div>`);
     }
+    function terma() {
+      const c = T.cfg && T.cfg.org ? T.cfg : (T.pub || {}), o = esc(c.org || 'Pusat'), h = esc(c.hubungi || 'pentadbir');
+      info('Terma & Syarat Penggunaan', `<div style="font-size:13px;max-height:55vh;overflow:auto"><p><small>Dikemas kini: ${esc(SYS.kemaskini)}</small></p>
+<p><b>1. Penerimaan.</b> Dengan log masuk atau mendaftar, anda bersetuju dengan terma ini dan <a href="#" data-a="privasi">Notis Privasi</a>.</p>
+<p><b>2. Akaun.</b> ID dan kata laluan adalah tanggungjawab anda. Jangan kongsikannya. Akaun baharu aktif selepas diluluskan pentadbir, dan pentadbir boleh menggantung akaun yang disalahgunakan.</p>
+<p><b>3. Penggunaan dibenarkan.</b> Sistem ini untuk urusan kelas ${o} sahaja. Dilarang memasukkan maklumat palsu atau cuba mengakses data pengguna lain.</p>
+<p><b>4. Ketepatan data.</b> Guru dan pentadbir bertanggungjawab ke atas ketepatan data yang mereka masukkan, termasuk kehadiran, markah dan yuran. Jika ada kesilapan, hubungi ${h} untuk pembetulan.</p>
+<p><b>5. Yuran dan resit.</b> Rekod bayaran dan resit mengikut maklumat yang dimasukkan pentadbir. Sebarang pertikaian hendaklah dirujuk kepada ${h}.</p>
+<p><b>6. Keselamatan sesi.</b> Anda dilog keluar secara automatik selepas 30 minit tanpa aktiviti.</p>
+<p><b>7. Ketersediaan.</b> Sistem disediakan seadanya. Gangguan atau penyelenggaraan mungkin berlaku, dan ketersediaan tanpa gangguan tidak dijamin.</p>
+<p><b>8. Perubahan.</b> Terma ini boleh dikemas kini. Penggunaan berterusan selepas pindaan bermaksud anda menerimanya.</p>
+<p><b>9. Hubungi.</b> ${h}.</p></div>`);
+    }
+    function faq() {
+      const c = T.cfg && T.cfg.org ? T.cfg : (T.pub || {}), h = esc(c.hubungi || 'pentadbir');
+      const q = [
+        ['Bagaimana mendaftar akaun?', 'Pada skrin log masuk, tekan "Belum ada akaun? Daftar di sini", isi borang dan setuju dengan Notis Privasi. Akaun aktif selepas diluluskan pentadbir.'],
+        ['Saya lupa kata laluan.', 'Tekan "Lupa kata laluan?", masukkan ID pengguna. Kod set semula dihantar ke e-mel berdaftar. Masukkan kod itu bersama kata laluan baharu (minimum 8 aksara, huruf dan nombor).'],
+        ['Bagaimana menukar kata laluan?', 'Selepas log masuk, tekan "Kata laluan" di bahagian bawah menu sisi.'],
+        ['Mengapa saya dilog keluar sendiri?', 'Demi keselamatan, sistem melog keluar akaun selepas 30 minit tanpa aktiviti.'],
+        ['Pentadbir diminta kod pengesahan. Apa itu?', 'Pentadbir menggunakan pengesahan 2 langkah. Kod 6 digit dihantar ke e-mel pentadbir dan sah selama 10 minit.'],
+        ['Di mana ibu bapa melihat kehadiran dan keputusan anak?', 'Menu Anak untuk kehadiran dan rekod lepas, dan menu Pentaksiran untuk keputusan dan perkembangan.'],
+        ['Bagaimana data saya dilindungi?', 'Sila baca <a href="#" data-a="privasi">Notis Privasi</a> untuk data yang dikumpul, tujuan dan hak anda.'],
+        ['Siapa dihubungi jika ada masalah?', h + '.']
+      ];
+      info('Soalan Lazim (FAQ)', `<div style="font-size:13px;max-height:55vh;overflow:auto">${q.map(x => `<details class="fq"><summary>${esc(x[0])}</summary><p>${x[1]}</p></details>`).join('')}</div>`);
+    }
+    ACT.privasi = () => notisPrivasi();
+    ACT.terma = () => terma();
+    ACT.faq = () => faq();
     $('#lp').onkeydown = e => { if (e.key === 'Enter') $('#lb').click(); };
     $('#lo').onclick = out;
     /* KESELAMATAN: log keluar automatik selepas 30 minit tanpa aktiviti; tolak paparan dalam bingkai laman lain */
@@ -834,10 +1004,15 @@ document.querySelectorAll('img.lgimg:not([src])').forEach(i => { i.src = IMG.log
     });
     document.addEventListener('click', e => {
       const a = e.target.closest('[data-a]');
-      if (a) return ACT[a.dataset.a]?.(a.dataset);
-      const n = e.target.closest('nav a');
-      if (n) show(n.dataset.v);
+      if (a) { if (a.tagName === 'A') e.preventDefault(); return ACT[a.dataset.a]?.(a.dataset); }
+      const g = e.target.closest('nav .gb');
+      if (g) return setG(g, g.getAttribute('aria-expanded') !== 'true');
+      const n = e.target.closest('nav a[data-v]');
+      if (n) { e.preventDefault(); show(n.dataset.v); bukaSb(false); }
     });
+    $('#mb').onclick = () => bukaSb(!document.body.classList.contains('sbo'));
+    $('#sbo').onclick = () => bukaSb(false);
+    addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('sbo')) { bukaSb(false); $('#mb').focus(); } });
     /* --- 4. Modul Paparan Sistem (Views) --- */
     const ring = (p, l, c = '#14d98a') => { const R = 36, C = 2 * Math.PI * R; return `<div class="rg"><svg viewBox="0 0 90 90"><circle cx="45" cy="45" r="${R}" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="9"/><circle cx="45" cy="45" r="${R}" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C * (p || 0) / 100} ${C}" transform="rotate(-90 45 45)"/><text x="45" y="50" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">${p == null ? '-' : p + '%'}</text></svg><span>${l}</span></div>`; };
     const bars = d => { const mx = Math.max(1, ...d.map(x => x[1])); return `<svg viewBox="0 0 300 125" style="width:100%">${d.map((x, i) => { const hh = x[1] / mx * 80; return `<rect x="${12 + i * 48}" y="${100 - hh}" width="30" height="${hh}" rx="6" fill="#c9a227"/><text x="${27 + i * 48}" y="116" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">${M[x[0] - 1].slice(0, 3)}</text><text x="${27 + i * 48}" y="${95 - hh}" text-anchor="middle" font-size="9" fill="currentColor">${x[1] ? Math.round(x[1]) : ''}</text>`; }).join('')}</svg>`; };
@@ -874,7 +1049,7 @@ document.querySelectorAll('img.lgimg:not([src])').forEach(i => { i.src = IMG.log
         clk(); V.dash.i = setInterval(clk, 1000);
       } else if (d.r === 'G') {
         const tg = (d.tugas || '').split(',').filter(Boolean), nm = d.kafa.reduce((s, k) => s + k.m, 0) + d.kls.reduce((s, k) => s + k.m, 0);
-        $('#main').innerHTML = `<div class="dG"><div class="gh">${HERO_G}<div class="ghx"><small>GURU SEKOLAH KAFA${tg.map(t => ' • + ' + t.toUpperCase()).join('')}</small><h2>Salam, ${esc(T.u.paparan || T.u.nama)}</h2><p>Hari ini <b>${esc(d.hari)}</b> • ${d.jad.length} slot mengajar</p></div></div>
+        $('#main').innerHTML = `<div class="dG"><div class="gh">${HERO_G}<div class="ghx"><small>GURU SEKOLAH KAFA${tg.map(t => ' • + ' + t.toUpperCase()).join('')}</small><h2>Salam, ${esc(T.u.paparan || T.u.nama)}</h2><p>Hari ini <b>${esc(d.hari)}</b> • ${d.jad.length} slot mengajar</p><div class="hch"><span>${esc(String(d.hari).toUpperCase())}</span><span>${d.jad.length} SLOT HARI INI</span><span>${d.kafa.length + d.kls.length} KELAS</span></div></div><div class="hclk" id="clk"></div></div>
           <div class="gs"><div><b data-n="${d.kafa.length + d.kls.length}">0</b><span>Kelas saya</span></div><div><b data-n="${nm}">0</b><span>Murid (jumlah kelas)</span></div><div><b>${RM(d.el)}</b><span>Elaun diluluskan</span></div><div><b data-n="${d.cm}">0</b><span>Cuti menunggu</span></div></div>
           ${d.cd ? `<p class="nt">🏖 Cuti ${esc(d.cd.jenis)} diluluskan: ${esc(d.cd.mula)} hingga ${esc(d.cd.tamat)}</p>` : ''}
           <h3>📅 Jadual hari ini (${esc(d.hari)})</h3>${d.jad.length ? d.jad.map(x => `<div class="card jr"><span class="c ${JC[x.jenis]}">${esc(x.jenis)}</span> <b>${esc(x.mula)}–${esc(x.tamat)}</b> ${esc(x.kelas)} <small>${esc(x.catatan)}</small></div>`).join('') : '<p class="em">Tiada kelas dijadualkan hari ini</p>'}
@@ -883,10 +1058,14 @@ document.querySelectorAll('img.lgimg:not([src])').forEach(i => { i.src = IMG.log
           ${!d.kafa.length && !d.kls.length ? '<p class="em">Anda belum ditetapkan ke mana-mana kelas. Sila hubungi pentadbir.</p>' : ''}
           <div class="qa2">${B('rph', '📝 RPH')}${B('cuti', '🏖 Mohon cuti')}${B('jdl', '📅 Jadual saya')}${B('stu', '👥 Murid saya')}</div></div>${ann}`;
       } else {
-        $('#main').innerHTML = `<div class="dI"><div class="ih">${HERO_I}<div class="ihx"><small>PORTAL KELUARGA</small><h2>Assalamualaikum, ${esc(T.u.paparan || T.u.nama)}</h2><p>Semak kehadiran, keputusan dan yuran anak anda dengan mudah.</p></div></div>
+        $('#main').innerHTML = `<div class="dI"><div class="ih">${HERO_I}<div class="ihx"><small>PORTAL KELUARGA</small><h2>Assalamualaikum, ${esc(T.u.paparan || T.u.nama)}</h2><p>Semak kehadiran, keputusan dan yuran anak anda dengan mudah.</p><div class="hch"><span>${d.anak.length} ANAK</span><span>${d.jum ? 'YURAN BELUM SELESAI' : 'YURAN SELESAI'}</span></div></div><div class="hclk" id="clk"></div></div>
           <div class="gs"><div><b data-n="${d.anak.length}">0</b><span>Anak</span></div><div><b>${RM(d.jum)}</b><span>Yuran belum dijelaskan</span></div><div><b data-n="${d.mn}">0</b><span>Bayaran sedang disemak</span></div></div>
           ${d.jum ? `<div class="ib"><div><small>Yuran belum dijelaskan</small><b>${RM(d.jum)}</b>${d.bil.map(b => `<small>${esc(b.s)} — ${esc(b.t)} • ${RM(b.j)} (akhir ${esc(b.a)})</small><br>`).join('')}</div>${B('bil', 'Bayar sekarang', 'p')}</div>` : '<div class="ib ok">' + SEMUA_OK + '<div>Semua yuran telah dijelaskan<small>Terima kasih atas kerjasama anda 🌙</small></div></div>'}
           <div class="ik">${d.anak.map(s => `<div class="ic"><div class="av">${avatar(s.j)}</div><b>${esc(s.n)}</b>${s.st && s.st !== 'Ya' ? chip(s.st) : ''}<small>${esc([s.kf && 'KAFA ' + s.kf, ...s.kls].filter(Boolean).join(' • '))}</small>${ring(s.h, 'Kehadiran bulan ini', '#14a38a')}<p>${s.l ? `Terkini: ${esc(s.l.p)} — ${esc(s.l.t)} <small>(${esc(s.l.d)})</small>` : 'Belum ada rekod kemajuan'}</p><div class="gbt">${Bk('hadir', '📅 Kehadiran', s.id)}${Bk('kep', '🎓 Keputusan', s.id)}${Bk('kmj', '📈 Perkembangan', s.id)}</div></div>`).join('') || '<div class="em">' + KOSONG + '<p>Belum ada anak didaftarkan.<br>Tekan <b>+ Daftar Anak</b> untuk bermula.</p></div>'}</div><button class="p" data-a="da">+ Daftar Anak</button></div>${ann}`;
+      }
+      if ($('#clk')?.classList.contains('hclk')) {
+        const tk = () => { const e = $('#clk'); if (!e) return clearInterval(V.dash.i); const n = new Date(); e.innerHTML = '<b>' + n.toLocaleTimeString('ms-MY', { hour12: false }) + '</b><small>' + n.toLocaleDateString('ms-MY', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + '</small>'; };
+        tk(); V.dash.i = setInterval(tk, 1000);
       }
       cu();
     };
