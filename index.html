@@ -304,10 +304,10 @@
     #un { font-size: 13px; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 40%; }
     #mb { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; }
     #mb svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-    #sbo { display: none; position: fixed; inset: 0; background: #0008; z-index: 25; }
+    #sbov { display: none; position: fixed; inset: 0; background: #0008; z-index: 25; }
     main { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 20px 24px; }
-    #ft, .lgft { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; font-size: 13px; color: var(--mut); }
-    #ft { padding: 14px 24px; background: #fff; border-top: 1px solid var(--line); }
+    #ftr, .lgft { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; font-size: 13px; color: var(--mut); }
+    #ftr { padding: 14px 24px; background: #fff; border-top: 1px solid var(--line); }
     .fln { display: flex; flex-wrap: wrap; gap: 4px 18px; }
     .lk { padding: 2px 0; border: 0; background: none; color: var(--g); font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
     .fm { display: flex; flex-wrap: wrap; gap: 4px 14px; }
@@ -323,11 +323,11 @@
       #mb { display: inline-flex; }
       #sb { transform: translateX(-100%); visibility: hidden; transition: transform .2s ease, visibility 0s linear .2s; }
       body.sbo #sb { transform: none; visibility: visible; transition: transform .2s ease; }
-      body.sbo #sbo { display: block; }
+      body.sbo #sbov { display: block; }
       body.sbo { overflow: hidden; }
       #ct > header { padding: 0 12px; }
       main { padding: 14px; }
-      #ft { padding: 14px; }
+      #ftr { padding: 14px; }
     }
     @media (max-width: 560px) { #un { display: none; } }
     @media (prefers-reduced-motion: reduce) { #sb, #sb * { transition: none !important; } }
@@ -440,7 +440,7 @@
         <button type="button" class="gb" id="lo"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5"/><path d="M16 8l4 4-4 4M20 12H9"/></svg><span>Keluar</span></button>
       </div>
     </aside>
-    <div id="sbo"></div>
+    <div id="sbov"></div>
     <div id="ct">
       <header>
         <button type="button" id="mb" aria-label="Buka menu" aria-expanded="false" aria-controls="sb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -448,7 +448,7 @@
         <span id="un"></span>
       </header>
       <main id="main"></main>
-      <footer id="ft">
+      <footer id="ftr">
         <div class="fln">
           <button type="button" class="lk" data-a="privasi">Data Privasi</button>
           <button type="button" class="lk" data-a="terma">Terma &amp; Syarat</button>
@@ -1011,7 +1011,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       if (n) { e.preventDefault(); show(n.dataset.v); bukaSb(false); }
     });
     $('#mb').onclick = () => bukaSb(!document.body.classList.contains('sbo'));
-    $('#sbo').onclick = () => bukaSb(false);
+    $('#sbov').onclick = () => bukaSb(false);
     addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('sbo')) { bukaSb(false); $('#mb').focus(); } });
     /* --- 4. Modul Paparan Sistem (Views) --- */
     const ring = (p, l, c = '#14d98a') => { const R = 36, C = 2 * Math.PI * R; return `<div class="rg"><svg viewBox="0 0 90 90"><circle cx="45" cy="45" r="${R}" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="9"/><circle cx="45" cy="45" r="${R}" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C * (p || 0) / 100} ${C}" transform="rotate(-90 45 45)"/><text x="45" y="50" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">${p == null ? '-' : p + '%'}</text></svg><span>${l}</span></div>`; };
